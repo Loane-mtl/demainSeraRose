@@ -133,8 +133,7 @@ body {
   border: solid;
   box-shadow: 0 4px 10px rgba(194, 67, 102, 0.2);
 }
-
-/* Partie concernant la nav bar en bas */ 
+ 
 
 body {
   padding-bottom: 6.5rem;
@@ -168,6 +167,8 @@ body {
   font-size: 0.8rem;
   font-weight: 700;
   gap: 0.5rem;
+  flex: 1;
+  text-align: center;
 }
 
 .nav-item svg {
@@ -179,6 +180,9 @@ body {
 .nav-item.active {
   color: var(--color-darkpink);
 }
+
+
+
 
 
 
