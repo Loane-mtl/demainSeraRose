@@ -15,27 +15,35 @@ body {
   font-family: var(--font-body);
   line-height: 1.6;
   padding: 1.25rem;
+  font-size: 1.2rem;
 }
 
-.hero-tag {
-  display: inline-block;
-  font-family: var(--font-body);
-  font-size: 0.8rem;
+.logo-et-nom {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.logo {
+ width: 50px; 
+  height: auto;
+}
+
+.nom-site{
+  font-family: var(--font-title);
+  font-size: 0.85rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1px;
   color: var(--color-primary);
-  margin-bottom: 0.75rem;
 }
 
 .hero-title {
   font-family: var(--font-title);
-  font-size: 2.4rem;
-  font-weight: 900;
+  font-weight: 800;
   line-height: 1.15;
   color: var(--color-darkpink);
-  margin-bottom: 1.25rem;
-  letter-spacing: -1px;
+  margin-bottom: 1rem;
+  z-index: 2;
 }
 
 .hero-title .highlight {
@@ -44,35 +52,55 @@ body {
   padding: 0 4px;
 }
 
-.hero-lead {
+.hero-img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: auto;
+}
+
+
+.hero-paragraph {
   font-family: var(--font-body);
-  font-size: 1.05rem;
   line-height: 1.6;
 }
 
-.hero-card {
+.first-card {
   margin-top: 45px;
   margin-bottom: 70px;
   background-color: #FCF0F5; 
   border-radius: 15px;
   padding: 1.75rem;
-  box-shadow: 5px 7px 12px -4px rgba(0,0,0,0.69);
-  
+animation: carteAvance 0.8s ease-out 1 forwards;
 }
 
-.hero-card h2 {
+.first-card h2 {
   font-family: var(--font-title);
   font-size: 1.3rem;
   font-weight: 800;
   color: var(--color-darkpink);
 }
 
-.dataviz-preview {
-  margin-top: 3rem;
-  margin-bottom: 3rem;
+
+@keyframes carteAvance {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-3px);
+    box-shadow: 5px 7px 12px -4px rgba(0,0,0,0.69);
+  }
 }
 
-.section-title {
+.card-img {
+  position: absolute;
+  top: -10px;
+  right: -5px;
+  width: 85px;
+  border-radius: 17px;
+}
+
+.titre-evolution-depistage {
   font-family: var(--font-title);
   font-size: 1.6rem;
   font-weight: 800;
@@ -80,22 +108,25 @@ body {
   line-height: 1.25;
 }
 
-.section-subtitle {
-  font-family: var(--font-body);
-  font-size: 0.95rem;
-}
-
 
 .feature-item {
   display: flex;
   align-items: flex-start;
   gap: 1rem;
-  padding: 1.10rem;
+  margin-top: 3rem;
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1.5px dashed rgba(110, 110, 120, 0.45);
 }
+
+.feature-item--last {
+  border-bottom: none;
+}
+
 
 .feature-num {
   font-weight: 900;
-  font-size: 1.1rem;
+  font-size: 1.5rem;
   color: var(--color-primary);
   background: rgba(194, 67, 102, 0.08);
   min-width: 42px;
@@ -108,7 +139,12 @@ body {
 
 .feature-text {
   font-family: var(--font-body);
-  font-size: 0.88rem;
+  font-family: 0.5rem;
+  
+}
+
+.feature-text span {
+  font-weight: bold;
 }
 
 .cta-button {
@@ -134,7 +170,6 @@ body {
   box-shadow: 0 4px 10px rgba(194, 67, 102, 0.2);
 }
  
-
 body {
   padding-bottom: 6.5rem;
 }
