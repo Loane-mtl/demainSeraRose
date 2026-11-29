@@ -105,6 +105,28 @@ animation: carteAvance 0.8s ease-out 1 forwards;
   border-radius: 17px;
 }
 
+.galerie-images {
+ display: grid;
+ grid-template-columns: 1fr 1.15fr;
+ grid-template-rows: repeat(2, 130px);
+ gap: 0.75rem;
+ margin: 1.5rem 0 4rem;
+}
+
+.visuel-item {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.visuel-droite {
+  grid-column: 2;
+  grid-row: 1 / -1;
+}
+
+
 .titre-evolution-depistage {
   font-family: var(--font-title);
   font-size: 1.6rem;
@@ -142,11 +164,6 @@ animation: carteAvance 0.8s ease-out 1 forwards;
   justify-content: center;
 }
 
-.feature-text {
-  font-family: var(--font-body);
-  font-family: 0.5rem;
-  
-}
 
 .feature-text span {
   font-weight: bold;
@@ -174,10 +191,6 @@ animation: carteAvance 0.8s ease-out 1 forwards;
   border: solid;
   box-shadow: 0 4px 10px rgba(194, 67, 102, 0.2);
 }
- 
-body {
-  padding-bottom: 6.5rem;
-}
 
 .bottom-nav {
   position: fixed;
@@ -185,11 +198,9 @@ body {
   left: 15px;
   right: 15px;
   margin: 0 auto;   
-  
   background-color: #fcfcfc;
   border: 3px solid #b9b8b8;
   border-radius: 20px;
-  
   display: flex;
   justify-content: space-around;
   align-items: center;
