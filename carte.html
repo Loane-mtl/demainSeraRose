@@ -9,22 +9,40 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="ayana.css">
-  <link rel="stylesheet" href="script.css">
-  <script src="script.js"></script>
+  <script type="importmap">
+		{"imports": {"leaflet": "https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.js"}}
+	</script> 
 </head>
 <body>
+  <header> 
+
     <div class="logo-et-nom">
       <img src="image/logo-demainSeraRose.webp" alt="Logo de Demain sera rose" class="logo">
       <span class="nom-site">Demain sera rose</span>
     </div>
+<header>
 
+  <main>
   <section>
       <h1 class="hero-title">Le dépistage par territoire</h1>
 
       <p>Cette carte interactive présente les taux de participation au dépistage organisé du cancer du sein en France et dans les DROM.</p>
 
       <p>Vous pouvez sélectionner différentes années pour visualiser l'évolution de la participation au fil du temps, consulter les données de chaque département et comparer les territoires entre eux.</p>
+  </section>
+
+    <section aria-label="Carte et localisation">
+      <p id="resultat-position">Chargement de la carte...</p>
+      <div id="map" class="carte-box" style="height: 360px;"></div>
     </section>
+
+  </main>
+
+<script type="module">
+import { LeafletMap, TileLayer, Marker,Circle} from 'leaflet';
+
+    const franceCenter = [46.603354, 1.888334];
+</script> 
 
     <nav class="bottom-nav">
     <a href="index.html" class="nav-item">

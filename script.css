@@ -35,7 +35,6 @@ button:focus-visible {
 .skip-link:focus { top: 1rem; }
 .info-card,
 .feature-num,
-.visuel-item,
 .cta-button,
 .nav-item,
 .nav-item svg,
@@ -60,15 +59,15 @@ button:focus-visible {
     transform: scale(1.08);
   }
 
-  .visuel-item:hover {
+  /*.visuel-item:hover {
     filter: brightness(1.06) saturate(1.1);
     box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
-  }
+  }*/
 
   .cta-button:hover { transform: translateY(-2px); }
 
-  .nav-item:not(.active):hover { color: var(--color-primary); }
-  .nav-item:not(.active):hover svg { stroke: var(--color-primary); transform: translateY(-3px); }
+  /*.nav-item:not(.active):hover { color: var(--color-primary); }
+  .nav-item:not(.active):hover svg { stroke: var(--color-primary); transform: translateY(-3px); }*/
 
   .back-link:hover { color: var(--color-primary); }
   .back-link:hover svg { transform: translateX(-4px); }
@@ -103,7 +102,7 @@ button:focus-visible {
   50%      { transform: rotate(4deg); }
 }
 
-@media (prefers-reduced-motion: reduce) {
+/*@media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
@@ -111,7 +110,7 @@ button:focus-visible {
     transition: none !important;
     scroll-behavior: auto !important;
   }
-}
+}*/
 
 .sitemap-list {
   list-style: none;
