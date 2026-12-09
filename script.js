@@ -1,22 +1,4 @@
-document.documentElement.classList.add('js');
-
-document.addEventListener('DOMContentLoaded', () => {
-  const main = document.querySelector('main') || document.querySelector('section');
-  if (main) {
-    if (!main.id) main.id = 'contenu';
-    const skip = document.createElement('a');
-    skip.className = 'skip-link';
-    skip.href = '#' + main.id;
-    skip.textContent = 'Aller au contenu';
-    document.body.prepend(skip);
-  }
-
-  document.querySelectorAll('.bottom-nav').forEach(nav => {
-    nav.setAttribute('aria-label', 'Navigation principale');
-    const active = nav.querySelector('.nav-item.active');
-    if (active) active.setAttribute('aria-current', 'page');
-    nav.querySelectorAll('svg').forEach(svg => svg.setAttribute('aria-hidden', 'true'));
-  });
+/*document.documentElement.classList.add('js');
 
   const observer = new IntersectionObserver((entries, obs) => {
     entries.forEach(entry => {
@@ -30,5 +12,4 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }, { threshold: 0.12 });
 
-  targets.forEach(el => observer.observe(el));
-});
+  targets.forEach(el => observer.observe(el));*/

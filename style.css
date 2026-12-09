@@ -18,6 +18,26 @@ body {
   font-size: 1.2rem;
 }
 
+/* Lien d'accès rapide au contenu (visible seulement au clavier) */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 10px;
+  z-index: 1000;
+  padding: 10px 16px;
+  background: #fff;
+  color: var(--color-darkpink);
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 0.95rem;
+  border: 2px solid var(--color-darkpink);
+  border-radius: 8px;
+}
+
+.skip-link:focus {
+  left: 10px;
+}
+
 .logo-et-nom {
   display: flex;
   align-items: center;
@@ -44,7 +64,6 @@ body {
   line-height: 1.15;
   color: var(--color-darkpink);
   margin-bottom: 1rem;
-  z-index: 2;
 }
 
 .hero-title .highlight {
@@ -189,7 +208,6 @@ animation: carteAvance 0.8s ease-out 1 forwards;
   color: var(--color-primary);
   background-color: white;
   border: solid;
-  box-shadow: 0 4px 10px rgba(194, 67, 102, 0.2);
 }
 
 .bottom-nav {

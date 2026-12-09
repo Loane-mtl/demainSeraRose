@@ -12,24 +12,29 @@
 }
 
 
-.infos-topbar {
+/*.infos-topbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 1.5rem;
-}
+}*/
 
+/* Style pour le lien d'évitement */ 
 .back-link {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  text-decoration: none;
-  color: var(--color-darkpink);
-  font-family: var(--font-title);
-  font-weight: 700;
-  font-size: 0.9rem;
+  color: var(--color-primary);
+  font-family: var(--font-body);
+  font-size: 1.1rem;
 }
 
+.back-link:hover{
+  color: var(--color-darkpink);
+  font-weight: 700;
+}
+
+/* Partie concernant le footer*/ 
 
 .site-footer {
   margin-top: 3.5rem;
@@ -39,104 +44,48 @@
   padding: 2.5rem 1.5rem;
   background-color: #FCF0F5;
   border-top: 2px solid #F7D4E3;
-  text-align: center;
-  font-family: var(--font-body);
-  width: 100vw;
 }
 
 .footer-logo {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
   gap: 0.5rem;
   font-family: var(--font-title);
-  font-weight: 900;
-  font-size: 1.15rem;
-  color: var(--color-darkpink);
-  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 15px;
 }
 
 .footer-tagline {
   font-size: 0.85rem;
   color: #4a4949;
-  margin: 0 auto 1.25rem auto;
+  margin-top: 0px;
   max-width: 320px;
-  line-height: 1.4;
-}
-
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1rem;
-  padding-bottom: 1.25rem;
-  margin-bottom: 1.25rem;
-  border-bottom: 1px solid #F0C4D7;
-}
-
-.footer-links a {
-  text-decoration: none;
-  color: var(--color-primary);
-  font-family: var(--font-title);
-  font-weight: 700;
-  font-size: 0.82rem;
-}
-
-.footer-links a:hover {
-  color: var(--color-darkpink);
-  text-decoration: underline;
 }
 
 .footer-legal {
   font-size: 0.75rem;
-  color: #666666;
-  line-height: 1.5;
-}
-
-.footer-legal p {
-  margin: 0.25rem 0;
-}
-
-.footer-legal strong {
-  color: var(--color-darkpink);
-  font-family: var(--font-title);
 }
 
 .footer-copy {
-  margin-top: 0.75rem !important;
-  font-weight: 700;
+  margin-top: 0.75rem;
   color: #4a4949;
 }
 
 .legal-link {
   color: var(--color-primary);
-  text-decoration: underline;
-  font-family: var(--font-title);
-  font-weight: 700;
-  font-size: 0.8rem;
+  font-size: 1rem;
 }
 
 .legal-link:hover {
   color: var(--color-darkpink);
 }
 
-
-.single-legal-card {
-  background-color: #FFFFFF;
-  border: 2px solid #F7D4E3;
-  border-radius: 20px;
-  padding: 1.75rem;
-  box-shadow: 0 4px 12px rgba(171, 0, 76, 0.04);
-  margin-top: 1.5rem;
-  text-align: left; /* Force tout le texte à gauche */
-}
+/* Page mentions légales */
 
 .legal-section {
   margin-bottom: 1.5rem;
-}
-
-.legal-section:last-child {
-  margin-bottom: 0;
 }
 
 .legal-section h2 {
@@ -144,17 +93,10 @@
   font-size: 1.1rem;
   font-weight: 800;
   color: var(--color-darkpink);
-  margin: 0 0 0.5rem 0;
-  text-align: left;
 }
 
 .legal-section p {
-  font-family: var(--font-body);
   font-size: 0.92rem;
-  line-height: 1.5;
-  color: #222222;
-  margin: 0 0 0.5rem 0;
-  text-align: left;
 }
 
 .infos-list {

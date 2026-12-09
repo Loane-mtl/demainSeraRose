@@ -3,3 +3,246 @@
 ::before {
     box-sizing: border-box;
 }
+
+:root {
+  --rose-fonce: #ab004c;
+  --rose-moyen: #d63a78;
+  --rose-clair: #e8749c;
+  --rose-fond: #fbeef2;
+  --rose-pastille: #f0d9e0;
+  --peau: #fbe3d0;
+  --peau-bord: #d9a98f;
+  --sein-taille: 20px; 
+}
+
+body {
+  font-family: var(--font-body);
+  line-height: 1.6;
+  padding: 1.25rem;
+  font-size: 1.2rem;
+}
+.carte-box {
+  width: 100%;
+  height: 360px;
+  position: relative;
+  border-radius: 16px;
+  background: #fdf6e9;
+}
+
+/* Dataviz, illustrations seins sur la carte */
+
+.sein {
+  width: var(--sein-taille);
+  height: var(--sein-taille);
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--peau);
+  border: 1.5px solid var(--peau-bord);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sein.faible {
+  --peau: #fdf3ea;
+  --peau-bord: #ecd6c6;
+  --areole-1: #f4c2d1;
+  --areole-2: #f8d5df;
+  --mamelon: #d98aa5;
+}
+
+.sein.moyen {
+  --peau: #f8d9cb;
+  --peau-bord: #dfa998;
+  --areole-1: #e8749c;
+  --areole-2: #ee94b3;
+  --mamelon: #b8305f;
+}
+
+.sein.eleve {
+  --peau: #f1b3aa;
+  --peau-bord: #c4706a;
+  --areole-1: #ab004c;
+  --areole-2: #c9266b;
+  --mamelon: #5e0027;
+}
+
+.areole {
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--areole-1) 0%, var(--areole-2) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mamelon {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--mamelon);
+}
+
+
+/* Liste déroulante afin de sélectionner une année */
+.selecteur-annee {
+  display: flex;
+  flex-direction: column;   
+  gap: 6px;
+  padding-bottom: 28px;
+  padding-top: 15px;
+}
+
+.selecteur-annee label {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.selecteur-annee select {
+  width: 100%;
+  max-width: 350px;
+  border: 1.5px solid #d9b7c4;
+  border-radius: 8px;
+  padding: 12px 14px;
+  background-color: #fff;
+  font-size: 1rem;
+}
+
+
+/* Filtres faible, moyen, élevé */
+.filtres {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.filtres-titre {
+  margin: 0 0 8px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.filtre-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1.5px solid;
+  border-radius: 30px;
+  padding: 8px 16px;
+  color: #8a7a80;
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+
+.filtre-btn::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--couleur);
+  opacity: 0.5;
+}
+
+.filtre-faible { --couleur: #f4c2d1; --fond: #fdf3ea; --bord: #e9a9bd; }
+.filtre-moyen  { --couleur: #e8749c; --fond: #f8d9cb; --bord: #e8749c; }
+.filtre-eleve  { --couleur: #ab004c; --fond: #f1b3aa; --bord: #ab004c; }
+
+/* Filtres actifs */
+.filtre-btn[aria-pressed="true"] {
+  background: var(--fond);
+  border-color: var(--bord);
+  color: black; 
+}
+
+/* Légende de la carte */
+.legende {
+  padding: 18px 16px;
+  margin: 16px 0;
+}
+
+.legende h2 {
+font-family: 'Montserrat', sans-serif;
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.legende-intro {
+  margin: 0 0 16px;
+ font-size: 0.95rem;
+}
+
+.legende-niveaux {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.legende-niveau {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  font-size: 0.8rem;
+}
+.legende-niveau strong {
+  margin-top: 8px;
+  font-size: 0.95rem;
+}
+
+.legende .faible .areole {
+  width: 22px;
+  height: 22px;
+}
+
+.legende .moyen .areole {
+  width: 38px;
+  height: 38px;
+}
+
+.legende .eleve .areole {
+  width: 54px;
+  height: 54px;
+}
+
+.legende .sein {
+  --sein-taille: 72px;
+}
+
+.legende .mamelon {
+  width: 10px;
+  height: 10px;
+}
+
+.legende-note {
+  font-size: 0.95rem;
+}
+
+.mention-donnees{
+  font-size: 0.95rem;
+  padding-bottom: 25px;
+}
+
+@media (max-width: 380px) {
+  .legende .sein { --sein-taille: 60px; }
+}
+
+/* Animation des points/sein sur la carte */ 
+
+.leaflet-marker-icon .sein {
+  animation: apparition 0.5s ease-out backwards;
+}
+
+@keyframes apparition {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
