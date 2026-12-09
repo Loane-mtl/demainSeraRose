@@ -11,8 +11,7 @@
   <link rel="stylesheet" href="ayana.css">
    <link rel="stylesheet" href="carte-style.css">
   <link rel="stylesheet" href="script.css">
-  <link rel="stylesheet" href="comparer.css">
-  <!--<script src="script.js"></script>-->
+  <link rel="stylesheet" href="comparer-style.css">
 </head>
 <body>
     <div class="logo-et-nom">
@@ -36,19 +35,33 @@
       <p>Le dépistage du cancer du sein peut être différent d’un département à l’autre. Comparer deux départements permet de voir ces différences et de mieux comprendre les inégalités.</p>
     </section>
 
-   <section class="selecteurs" aria-label="Choix des départements et de l'année">
-  <div class="selecteur-annee">
-    <label for="dep-a">Département A :</label>
-    <select id="dep-a">
-      <option value="" disabled selected>Choisir un département</option>
-    </select>
+ <section class="comparer-filtres" aria-label="Filtres de comparaison">
+  <div class="champ-recherche">
+    <label for="recherche-dept-a">Département A</label>
+    <input
+      type="search"
+      id="recherche-dept-a"
+      placeholder="Ex. : Paris ou 75..."
+      autocomplete="off"
+      aria-autocomplete="list"
+      aria-controls="suggestions-dept-a"
+    />
+    <ul id="suggestions-dept-a" class="suggestions-liste" role="listbox" hidden></ul>
+    <p id="selection-dept-a" class="selection-active">Sélectionné : 75 — Paris</p>
   </div>
 
-     <div class="selecteur-annee">
-    <label for="dep-b">Département B :</label>
-    <select id="dep-b">
-      <option value="" disabled selected>Choisir un département</option>
-    </select>
+  <div class="champ-recherche">
+    <label for="recherche-dept-b">Département B</label>
+    <input
+      type="search"
+      id="recherche-dept-b"
+      placeholder="Ex. : Seine-Saint-Denis ou 93..."
+      autocomplete="off"
+      aria-autocomplete="list"
+      aria-controls="suggestions-dept-b"
+    />
+    <ul id="suggestions-dept-b" class="suggestions-liste" role="listbox" hidden></ul>
+    <p id="selection-dept-b" class="selection-active">Sélectionné : 93 — Seine-Saint-Denis</p>
   </div>
 
        <div class="selecteur-annee">

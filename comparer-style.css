@@ -3,3 +3,87 @@
 ::before {
     box-sizing: border-box;
 }
+
+.comparer-filtres {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.champ-recherche,
+.champ-annee {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.comparer-filtres label {
+  font-family: var(--font-title, 'Montserrat', sans-serif);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-darkpink, #AB004C);
+}
+
+.comparer-filtres input[type="search"],
+.comparer-filtres select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.65rem 0.85rem;
+  font-family: var(--font-body, Helvetica, Arial, sans-serif);
+  font-size: 1rem;
+  color: #222222;
+  background-color: #FFFFFF;
+  border: 1.5px solid #E5B8CA;
+  border-radius: 12px;
+}
+
+.comparer-filtres input[type="search"]:focus,
+.comparer-filtres select:focus {
+  outline: 2px solid var(--color-darkpink, #AB004C);
+  outline-offset: 2px;
+  border-color: var(--color-darkpink, #AB004C);
+}
+
+.suggestions-liste {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  margin: 0.25rem 0 0;
+  padding: 0.25rem 0;
+  list-style: none;
+  max-height: 220px;
+  overflow-y: auto;
+  background-color: #FFFFFF;
+  border: 1.5px solid #E5B8CA;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(171, 0, 76, 0.12);
+}
+
+.suggestions-liste button {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.55rem 0.85rem;
+  text-align: left;
+  background: transparent;
+  border: none;
+  font-family: var(--font-body, Helvetica, Arial, sans-serif);
+  font-size: 0.95rem;
+  color: #222222;
+  cursor: pointer;
+}
+
+.suggestions-liste button:hover,
+.suggestions-liste button:focus-visible {
+  background-color: #FCF0F5;
+  color: var(--color-darkpink, #AB004C);
+}
+
+.selection-active {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #4a4949;
+}
