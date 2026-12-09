@@ -9,9 +9,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="ayana.css">
-  <script type="importmap">
+  <link rel="stylesheet" href="carte.css">
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.css">
+	<script type="importmap">
 		{"imports": {"leaflet": "https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.js"}}
-	</script> 
+	</script>
 </head>
 <body>
   <header> 
@@ -20,29 +22,247 @@
       <img src="image/logo-demainSeraRose.webp" alt="Logo de Demain sera rose" class="logo">
       <span class="nom-site">Demain sera rose</span>
     </div>
-<header>
+  </header>
 
-  <main>
+<main>
   <section>
+     <a href="index.html" class="back-link">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 8 8 12 12 16"></polyline>
+          <line x1="16" y1="12" x2="8" y2="12"></line>
+        </svg>
+        <span>Retour à l'accueil</span>
+      </a>
       <h1 class="hero-title">Le dépistage par territoire</h1>
 
-      <p>Cette carte interactive présente les taux de participation au dépistage organisé du cancer du sein en France et dans les DROM.</p>
+      <p>Cette carte permet de visualiser les taux de participation au dépistage organisé du cancer du sein en France et dans les DROM. Sélectionnez une année pour suivre leur évolution et comparer les départements.</p>
+      
+      <div class="selecteur-annee">
+  <label for="annee">Sélectionner une année :</label>
+  <select id="annee">
+  <option value="" disabled selected>De 2005 à 2025</option>
+  <option value="2025">2025</option>
+  <option value="2024">2024</option>
+  <option value="2023">2023</option>
+  <option value="2022">2022</option>
+  <option value="2021">2021</option>
+  <option value="2020">2020</option>
+  <option value="2019">2019</option>
+  <option value="2018">2018</option>
+  <option value="2017">2017</option>
+  <option value="2016">2016</option>
+  <option value="2015">2015</option>
+  <option value="2014">2014</option>
+  <option value="2013">2013</option>
+  <option value="2012">2012</option>
+  <option value="2011">2011</option>
+  <option value="2010">2010</option>
+  <option value="2009">2009</option>
+  <option value="2008">2008</option>
+  <option value="2007">2007</option>
+  <option value="2006">2006</option>
+  <option value="2005">2005</option>
+</select>
+</div>
 
-      <p>Vous pouvez sélectionner différentes années pour visualiser l'évolution de la participation au fil du temps, consulter les données de chaque département et comparer les territoires entre eux.</p>
+<p id="titre-filtres" class="filtres-titre">Masquer ou afficher un niveau :</p>
+<div class="filtres" aria-label="Filtrer par niveau de participation">
+  <button type="button" class="filtre-btn filtre-faible" value="faible" aria-pressed="true">Faible</button>
+  <button type="button" class="filtre-btn filtre-moyen" value="moyen" aria-pressed="true">Moyen</button>
+  <button type="button" class="filtre-btn filtre-eleve"  value="eleve" aria-pressed="true">Élevé</button>
+</div>
   </section>
 
     <section aria-label="Carte et localisation">
-      <p id="resultat-position">Chargement de la carte...</p>
       <div id="map" class="carte-box" style="height: 360px;"></div>
     </section>
 
+    <section class="legende" aria-labelledby="titre-legende">
+  <h2 id="titre-legende">Légende :</h2>
+  <p class="legende-intro">Plus l'aréole est grande et foncée, plus la participation est élevée.</p>
+
+  <div class="legende-niveaux">
+    <div class="legende-niveau">
+      <div class="sein faible">
+        <div class="areole"><div class="mamelon"></div></div>
+      </div>
+      <strong>Faible</strong>
+      <span>(< 35 %)</span>
+    </div>
+
+    <div class="legende-niveau">
+      <div class="sein moyen">
+        <div class="areole"><div class="mamelon"></div></div>
+      </div>
+      <strong>Moyen</strong>
+      <span>(entre 35 % - 50 %)</span>
+    </div>
+
+    <div class="legende-niveau">
+      <div class="sein eleve">
+        <div class="areole"><div class="mamelon"></div></div>
+      </div>
+      <strong>Élevé</strong>
+      <span>(> 50 %)</span>
+    </div>
+  </div>
+
+  <p class="legende-note">Touchez un point pour voir le détail du taux de participation.</p>
+</section>
+
+<p class="mention-donnees">
+  *Mayotte, la Corse-du-Sud (2A) et la Haute-Corse (2B) ne sont malheureusement pas représentées : ces territoires ne figurent pas dans les données utilisées.
+</p>
+
   </main>
 
-<script type="module">
-import { LeafletMap, TileLayer, Marker,Circle} from 'leaflet';
 
-    const franceCenter = [46.603354, 1.888334];
-</script> 
+<script type="module">
+import { LeafletMap, TileLayer, Marker, DivIcon } from 'leaflet';
+
+const anneeDebut = 2005;
+const anneeFin = 2025;
+const tailleCercle = 20;
+const echelle = 0.34;
+
+let departements = [];   
+let marqueurs = [];      
+let compteur = 0; 
+let niveauxActifs = ['faible', 'moyen', 'eleve'];  
+
+// Création de la carte
+const map = new LeafletMap('map').setView([46.603354, 1.888334], 5);
+
+new TileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom: 19,
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+}).addTo(map);
+
+// Élaboration des niveaux et classes selon le taux 
+function trouverNiveau(taux) {
+  if (taux < 35) {
+    return 'Faible';
+  } else if (taux <= 50) {
+    return 'Moyen';
+  } else {
+    return 'Élevé';
+  }
+}
+
+function trouverClasse(taux) {
+  if (taux < 35) {
+    return 'faible';
+  } else if (taux <= 50) {
+    return 'moyen';
+  } else {
+    return 'eleve';
+  }
+}
+
+// Fonction permettant de créer notre datavisualisation (cercles formant un sein)
+function creerIcone(rayon, taux) {
+  const tailleAreole = rayon * echelle;
+  const classe = trouverClasse(taux);
+
+  const html =
+    '<div class="sein ' + classe + '">' +
+      '<div class="areole" style="width:' + tailleAreole + 'px; height:' + tailleAreole + 'px">' +
+        '<div class="mamelon"></div>' +
+      '</div>' +
+    '</div>';
+
+// Pour rédiger cette partie du code nous avons utilisé le tutoriel de Leaflet https://leafletjs.com/examples/custom-icons/ 
+
+    return new DivIcon({
+  className: '',
+  html: html,
+  iconSize: [tailleCercle, tailleCercle]
+});
+}
+
+// Afficher un département selon l'année choisie
+
+function afficherDepartement(departement, annee) {
+  const donnees = departement.annees[annee];  
+
+  if (!donnees || donnees.taux == null) {
+    return;
+  }
+
+  const taux = donnees.taux;
+  const rayon = donnees.rayon;
+
+  const niveau = trouverClasse(taux);
+
+if (!niveauxActifs.includes(niveau)) {
+  return;
+}
+
+  const marqueur = new Marker(departement.coords, { icon: creerIcone(rayon, taux) });
+  marqueur.addTo(map);
+
+   const tauxAffiche = String(taux).replace('.', ',');  
+
+  const texte =
+    '<strong>' + departement.nom + ' (' + departement.code + ')</strong><br>' +
+    annee + ' : ' + tauxAffiche + ' % (' + trouverNiveau(taux) + ')';
+
+  marqueur.bindPopup(texte);
+
+  marqueurs.push(marqueur);
+}
+
+// Effacer puis redessiner la carte
+function afficherCarte(annee) {
+  for (let i = 0; i < marqueurs.length; i++) {
+    marqueurs[i].remove();
+  }
+  marqueurs = [];
+
+  if (annee === '') {
+    return; 
+  }
+
+  for (let i = 0; i < departements.length; i++) {
+    afficherDepartement(departements[i], annee);
+  }
+}
+
+// Quand on choisit une année, on redessine la carte avec cette année
+const liste = document.getElementById('annee');
+
+liste.addEventListener('change', function () {
+  afficherCarte(liste.value);
+});
+
+// Filtres sous forme de boutons
+const boutons = document.querySelectorAll('.filtre-btn');
+
+for (let i = 0; i < boutons.length; i++) {
+  boutons[i].addEventListener('click', function () {
+    const niveau = this.value; 
+
+    if (niveauxActifs.includes(niveau)) {
+      const position = niveauxActifs.indexOf(niveau);
+      niveauxActifs.splice(position, 1);
+      this.setAttribute('aria-pressed', 'false');
+    } else {
+      niveauxActifs.push(niveau);
+      this.setAttribute('aria-pressed', 'true');
+    }
+
+    afficherCarte(liste.value);   
+  });
+}
+
+// Charger le fichier JSON, fichier coder avec l'aide de l'IA, lien vers la conversation :https://share.gemini.google/buTcj877k9mH 
+
+const reponse = await fetch('depistage.json');
+departements = await reponse.json();
+
+afficherCarte(liste.value);
+</script>
 
     <nav class="bottom-nav">
     <a href="index.html" class="nav-item">
