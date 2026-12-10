@@ -255,7 +255,8 @@ animation: carteAvance 0.8s ease-out 1 forwards;
 }
 
 /* Version desktop*/
-@media (min-width: 900px) {
+/*@media (min-width: 900px)*/
+@media (min-width: 1150px) {
 
   body {
     padding-top: 100px;
@@ -264,7 +265,7 @@ animation: carteAvance 0.8s ease-out 1 forwards;
   
   }
 
-  /* Logo et nom du site fixés en haut à gauche */
+  /* Logo et nom du site en haut à gauche */
   .logo-et-nom {
     position: fixed;
     top: 0;
@@ -527,5 +528,127 @@ margin-right: 100px;
     max-width: 480px;
     padding: 1.5rem;
     margin-right: 1rem;
+  }
+}
+
+/* Version tablette */
+@media (min-width: 600px) and (max-width: 899px) {
+
+  body {
+    padding-top: 24px;
+    padding-right: 36px;
+    padding-left: 36px;
+    font-size: 1.15rem;
+  }
+
+  /* Logo et nom du site en haut à gauche */
+  .logo-et-nom {
+    height: auto;
+    margin-bottom: 24px;
+    gap: 0.75rem;
+  }
+
+  .logo {
+    width: 50px;
+  }
+
+  .nom-site {
+    font-size: 0.95rem;
+  }
+
+ /* Hero */
+  .hero-title {
+    width: 100%;
+    max-width: 640px;
+    font-size: 2.55rem;
+    line-height: 1.15;
+    margin-bottom: 24px;
+  }
+
+  .hero-img {
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    height: auto;
+    margin-bottom: 24px;
+  }
+
+  .hero-paragraph {
+    width: 100%;
+    max-width: 690px;
+    line-height: 1.6;
+    margin-bottom: 52px;
+  }
+ 
+
+  /* Première carte  */
+  .first-card {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    max-width: 620px;
+    margin-right: auto;
+    margin-bottom: 36px;
+    margin-left: auto;
+    border-radius: 14px;
+  }
+
+  .first-card h2 {
+    width: 100%;
+    font-size: 1.25rem;
+  }
+
+  .first-card p {
+    flex: 1;
+    font-size: 0.98rem;
+    line-height: 1.5;
+    margin-top: 0;
+  }
+
+  .card-img {
+    position: relative;
+    width: 125px;
+    height: 95px;
+    object-fit: contain;
+    border-radius: 25px;
+  }
+
+  /* Galerie d'images (3 images) */
+  .galerie-images {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    grid-template-rows: 145px 145px;
+    gap: 16px;
+    max-width: 620px;
+    margin-top: 24px;
+    margin-right: auto;
+    margin-bottom: 55px;
+    margin-left: auto;
+  }
+
+  .galerie-images .visuel-item {
+    border-radius: 14px;
+  }
+
+  .galerie-images .visuel-item:nth-child(2) {
+    object-fit: contain;
+    border: 1px solid #ececec;
+    padding: 6px;
+  }
+
+  /*Bouton CTA*/
+  .cta-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 28px;
+    margin-bottom: 32px;
+  }
+
+  .cta-button {
+    width: auto;
+    padding-top: 16px;
+    padding-right: 40px;
+    padding-bottom: 16px;
+    padding-left: 40px;
   }
 }
