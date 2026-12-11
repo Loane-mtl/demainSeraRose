@@ -4,6 +4,7 @@
     box-sizing: border-box;
 }
 
+/* Barres de recherche */
 .comparer-filtres {
   display: flex;
   flex-direction: column;
@@ -11,79 +12,91 @@
   margin-bottom: 1.5rem;
 }
 
-.champ-recherche,
-.champ-annee {
-  position: relative;
-  display: flex;
-  flex-direction: column;
+/*.champ-recherche {
   gap: 0.4rem;
-}
+}*/
 
 .comparer-filtres label {
-  font-family: var(--font-title, 'Montserrat', sans-serif);
+  font-family: var(--font-title);
   font-size: 0.85rem;
   font-weight: 700;
-  color: var(--color-darkpink, #AB004C);
 }
 
 .comparer-filtres input[type="search"],
 .comparer-filtres select {
   width: 100%;
-  min-height: 44px;
+  min-height: 50px;
   padding: 0.65rem 0.85rem;
-  font-family: var(--font-body, Helvetica, Arial, sans-serif);
   font-size: 1rem;
   color: #222222;
-  background-color: #FFFFFF;
   border: 1.5px solid #E5B8CA;
   border-radius: 12px;
 }
 
 .comparer-filtres input[type="search"]:focus,
 .comparer-filtres select:focus {
-  outline: 2px solid var(--color-darkpink, #AB004C);
-  outline-offset: 2px;
-  border-color: var(--color-darkpink, #AB004C);
+  outline: 2px solid var(--color-darkpink);
 }
 
-.suggestions-liste {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  z-index: 30;
-  margin: 0.25rem 0 0;
-  padding: 0.25rem 0;
-  list-style: none;
-  max-height: 220px;
-  overflow-y: auto;
-  background-color: #FFFFFF;
-  border: 1.5px solid #E5B8CA;
-  border-radius: 12px;
-  box-shadow: 0 8px 20px rgba(171, 0, 76, 0.12);
+/* Résultat : deux colonnes pour comparer */
+.comparaison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 2rem;
 }
 
-.suggestions-liste button {
-  width: 100%;
-  min-height: 44px;
-  padding: 0.55rem 0.85rem;
-  text-align: left;
-  background: transparent;
-  border: none;
-  font-family: var(--font-body, Helvetica, Arial, sans-serif);
-  font-size: 0.95rem;
-  color: #222222;
-  cursor: pointer;
+.colonne {
+  padding: 0 0.5rem;
+  text-align: center;
 }
 
-.suggestions-liste button:hover,
-.suggestions-liste button:focus-visible {
-  background-color: #FCF0F5;
-  color: var(--color-darkpink, #AB004C);
+.colonne:first-child {
+  border-right: 1.5px dashed #E5B8CA;
 }
 
-.selection-active {
+.colonne h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.6em;
   margin: 0;
+  font-family: var(--font-title);
+  font-size: 1rem;
+}
+
+.petit {
+  margin: 0.2rem 0;
   font-size: 0.85rem;
-  color: #4a4949;
+  color: #6b6667;
+}
+
+.grand-taux {
+  margin: 0.8rem 0 0;
+  font-size: 2rem;
+  color: var(--color-darkpink);
+}
+
+
+.comparaison .sein {
+  width: 100%;
+  max-width: 140px;
+  height: auto;
+  aspect-ratio: 1;
+  margin: 1.25rem auto;
+}
+
+.comparaison .areole {
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.comparaison .mamelon {
+  width: 20px;
+  height: 20px;
+}
+
+@media (min-width: 900px) {
+  .comparaison .sein {
+    max-width: 200px;
+  }
 }
