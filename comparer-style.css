@@ -91,8 +91,47 @@
   height: 20px;
 }
 
-@media (min-width: 900px) {
+/* Version desktop*/
+@media (min-width: 1150px) {
   .comparaison .sein {
     max-width: 200px;
   }
+
+  .comparer-filtres {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  max-width: 580px;  
 }
+
+.comparer-filtres input[type="search"],
+.comparer-filtres select {
+  width: 100%;
+  max-width: none; 
+}
+}
+
+/*Version tablette */
+@media (min-width: 600px) and (max-width: 1149px) {
+   .comparer-filtres {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  max-width: 580px;  
+}
+
+.comparer-filtres input[type="search"],
+.comparer-filtres select {
+  width: 100%;
+  max-width: none; 
+}
+
+.petit {
+  margin: 0.2rem 0;
+  font-size: 1.5rem;
+  color: #6b6667;
+}
+}
+

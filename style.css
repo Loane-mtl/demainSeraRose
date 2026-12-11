@@ -533,13 +533,13 @@ margin-right: 100px;
 }
 
 /* Version tablette */
-@media (min-width: 600px) and (max-width: 899px) {
+@media (min-width: 600px) and (max-width: 1149px) {
 
   body {
     padding-top: 24px;
     padding-right: 36px;
     padding-left: 36px;
-    font-size: 1.15rem;
+    font-size: 1.5rem;
   }
 
   /* Logo et nom du site en haut à gauche */
@@ -550,11 +550,11 @@ margin-right: 100px;
   }
 
   .logo {
-    width: 50px;
+    width: 60px;
   }
 
   .nom-site {
-    font-size: 0.95rem;
+    font-size: 1.2rem;
   }
 
  /* Hero */
@@ -601,14 +601,14 @@ margin-right: 100px;
 
   .first-card p {
     flex: 1;
-    font-size: 0.98rem;
-    line-height: 1.5;
+    font-size: 1.3rem;
     margin-top: 0;
   }
 
   .card-img {
     position: relative;
     width: 125px;
+    max-width: 140px;
     height: 95px;
     object-fit: contain;
     border-radius: 25px;

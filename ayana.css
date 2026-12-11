@@ -19,7 +19,7 @@
   margin-bottom: 1.5rem;
 }*/
 
-/* Style pour le lien d'évitement */ 
+
 .back-link {
   display: inline-flex;
   align-items: center;
@@ -259,4 +259,47 @@
     margin-left: 0;
   }
 
+}
+
+/* Version tablette */
+@media (min-width: 600px) and (max-width: 1149px){
+  .info-content h2 {
+    font-size: 1.6rem;
+    margin-bottom: 8px;
+  }
+
+  .info-content p {
+    font-size: 1.5rem;
+  }
+
+   .prevention-banner {
+    float: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 135px;
+    padding-top: 40px;
+    padding-right: 35px;
+    padding-bottom: 40px;
+    padding-left: 35px;
+    margin-top: 16px;
+    margin-right: auto;
+    margin-bottom: 16px;
+    margin-left: auto;
+  }
+
+  .prevention-banner p {
+    font-size: 1.75rem;
+    line-height: 1.35;
+    text-align: center;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+  }
+
+  .back-link span {
+    font-size: 1.5rem;
+  }
 }
