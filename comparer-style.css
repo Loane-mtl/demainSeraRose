@@ -50,10 +50,6 @@
   text-align: center;
 }
 
-.colonne:first-child {
-  border-right: 1.5px dashed #E5B8CA;
-}
-
 .colonne h2 {
   display: flex;
   align-items: center;

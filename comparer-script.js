@@ -105,9 +105,9 @@ function ecouterChamp(cote) {
   }
 
   // Quand on clique dans la barre, on la vide pour pouvoir chercher un autre département
-  champ.addEventListener('focus', function () {
-    champ.value = '';
-  });
+  //champ.addEventListener('focus', function () {
+    //champ.value = '';
+ // });
 
   // On cherche si ce qui est écrit correspond exactement au format et si un département correspond on valide ce choix.
   champ.addEventListener('input', function () {
