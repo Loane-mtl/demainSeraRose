@@ -1,7 +1,7 @@
 # Demain sera rose
 
 ## Présentation du projet
-Demain sera rose est un site web d'information et de sensibilisation consacré au dépistage du cancer du sein en France, réalisé dans le cadre d'un projet universitaire..
+Demain sera rose est un site web d'information et de sensibilisation consacré au dépistage du cancer du sein en France, réalisé dans le cadre d'un projet universitaire.
 
 Le projet a pour objectif de rendre l'information sur le dépistage plus accessible et de sensibiliser à son importance. Il s'appuie sur des contenus pédagogiques et des visualisations interactives pour permettre au public de mieux comprendre les enjeux du dépistage.
 
