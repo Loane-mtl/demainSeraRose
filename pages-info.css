@@ -1,0 +1,186 @@
+.page-info {
+  max-width: 60rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.page-titre {
+  font-family: var(--font-title);
+  font-weight: 800;
+  font-size: 2rem;
+  line-height: 1.2;
+  color: var(--color-darkpink);
+  margin: 1.25rem 0 1rem;
+}
+
+
+.page-info h2 {
+  font-family: var(--font-title);
+  font-weight: 800;
+  font-size: 1.3rem;
+  line-height: 1.3;
+  color: var(--color-darkpink);
+  margin: 2rem 0 0.75rem;
+}
+
+.page-info h3 {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin: 1.25rem 0 0.5rem;
+}
+
+.page-info p {
+  margin: 0 0 0.9rem;
+}
+
+.page-info a {
+  color: var(--color-darkpink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.page-info a:hover {
+  color: var(--color-primary);
+}
+
+.plan-liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.plan-liste li {
+  padding: 0.6rem 0;
+}
+
+.plan-liste a {
+  display: inline-block;
+  padding: 0.35rem 0;
+  font-weight: 700;
+  min-height: 44px;
+}
+
+.plan-liste p {
+  margin: 0;
+  font-size: 0.9em;
+  color: #333333;
+}
+
+
+.fiche dt {
+  font-weight: 700;
+  margin-top: 0.75rem;
+}
+
+.fiche dd {
+  margin: 0.15rem 0 0;
+}
+
+.tableau-defilant {
+  overflow-x: auto;
+  margin: 0.75rem 0 1.25rem;
+  border: 1px solid #d9b7c4;
+}
+
+.tableau-defilant:focus-visible {
+  outline: 3px solid var(--color-darkpink);
+  outline-offset: 2px;
+}
+
+.tableau-defilant table {
+  width: 100%;
+  min-width: 38rem;
+  border-collapse: collapse;
+  font-size: 0.85em;
+  line-height: 1.4;
+}
+
+.tableau-defilant caption {
+  text-align: left;
+  font-weight: 700;
+  padding: 0.6rem 0.75rem;
+}
+
+.tableau-defilant th,
+.tableau-defilant td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.6rem 0.75rem;
+  border-top: 1px solid #d9b7c4;
+}
+
+.tableau-defilant th {
+  background-color: #FCF0F5;
+}
+
+@media (min-width: 600px) and (max-width: 1149px) {
+  .page-titre {
+    font-size: 2.6rem;
+  }
+
+  .page-info h2 {
+    font-size: 1.7rem;
+  }
+
+  .page-info h3 {
+    font-size: 1.4rem;
+  }
+
+  .tableau-defilant table {
+    font-size: 0.8em;
+  }
+}
+
+@media (min-width: 1150px) {
+  .page-titre {
+    font-size: 3rem;
+    margin-top: 2rem;
+  }
+
+  .page-info h2 {
+    font-size: 1.6rem;
+    margin-top: 2.5rem;
+  }
+
+  .page-info h3 {
+    font-size: 1.2rem;
+  }
+
+  .plan-liste a {
+    font-size: 1.2rem;
+  }
+
+  .fiche {
+    display: grid;
+    grid-template-columns: 17rem 1fr;
+    column-gap: 1.5rem;
+  }
+
+  .fiche dt {
+    margin-top: 0;
+    padding: 0.4rem 0;
+  }
+
+  .fiche dd {
+    margin: 0;
+    padding: 0.4rem 0;
+  }
+
+  .tableau-defilant table {
+    min-width: 0;
+    font-size: 0.9em;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

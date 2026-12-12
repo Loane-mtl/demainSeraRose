@@ -7,57 +7,160 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
-  
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="ayana.css">
   <link rel="stylesheet" href="script.css">
-  <!--<script src="script.js"></script>-->
+  <link rel="stylesheet" href="pages-info.css">
 </head>
 <body>
-   <header>
-    <div class="logo-et-nom">
-    <img src="image/logo-demainSeraRose.webp" alt="Logo de Demain sera rose" class="logo">
-    <a href="index.html" class="nom-site"> Demain sera rose </a>
-    </div>
-</header>
+  <a href="#contenu" class="skip-link">Aller au contenu</a>
 
-  <main>
-   <div>
+  <header>
+    <div class="logo-et-nom">
+      <img src="image/logo-demainSeraRose.webp" alt="Logo de Demain sera rose" class="logo">
+      <a href="index.html" class="nom-site"> Demain sera rose </a>
+    </div>
+  </header>
+
+  <main id="contenu" class="page-info">
+    <div>
       <a href="index.html" class="back-link">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-  <polyline points="11 5 4 12 11 19"></polyline>
-  <line x1="20" y1="12" x2="4" y2="12"></line>
-</svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="11 5 4 12 11 19"></polyline>
+          <line x1="20" y1="12" x2="4" y2="12"></line>
+        </svg>
         <span>Retour à l'accueil</span>
       </a>
-      </div>
+    </div>
+
+    <h1 class="page-titre">Mentions légales et sources</h1>
+    <p class="page-intro">Conformément à la loi pour la confiance dans l'économie numérique (LCEN) du 21 juin 2004, voici les informations relatives à l'éditeur, à l'hébergeur et aux contenus du site Demain Sera Rose.</p>
+
+    <section aria-labelledby="titre-cadre">
+      <h2 id="titre-cadre">Cadre du projet</h2>
+      <p>Ce site est un projet universitaire de data visualisation, réalisé dans le cadre d'une Situation d'Apprentissage Évaluée (SAÉ 303). Il n'a aucune vocation commerciale.</p>
+      <p>Réalisé par : Loane et Ayana.</p>
+    </section>
 
 
-<h1 class="hero-title legal-title">Mentions légales et sources</span></h1>
+    <section aria-labelledby="titre-droit-auteur">
+      <h2 id="titre-droit-auteur">Droit d'auteur</h2>
+      <p>Les droits moraux des auteurs, notamment le droit de paternité, sont respectés : le nom des auteurs et des oeuvres sont indiqués ci-dessous.</p>
 
-    <section class="single-legal-card">
-      <div class="legal-section">
-        <h2>Cadre du projet</h2>
-        <p>Projet universitaire de data visualisation réalisé dans le cadre d'une<strong> Situation d'Apprentissage Évalué</strong></p>
-        <p><strong>Réalisé par :</strong> Loane & Ayana.</p>
-      </div>
+      <h3>Auteurs contribuant au site</h3>
+      <dl class="fiche">
+        <dt>Conception, développement et intégration</dt>
+        <dd>Loane et Ayana</dd>
+        <dt>Charte graphique et habillage</dt>
+        <dd>Loane et Ayana </dd>
+        <dt>Logo</dt>
+        <dd>Loane</dd>
+      </dl>
 
-      <div class="legal-section">
-        <h2>Sources des données</h2>
-        <p>Les données chiffrées et cartographiques présentées sur ce site proviennent des bases de données ouvertes officielles de <strong>Santé publique France</strong> et de l'<strong>Assurance Maladie</strong>.</p>
-      </div>
-
-      <div class="legal-section">
-        <h2>Avertissement médical</h2>
-        <p>Les informations partagées sur ce site web ont une visée purement informative et de sensibilisation. Elles ne remplacent en aucun cas un avis, un diagnostic ou une consultation médicale auprès d'un professionnel de santé.</p>
+      <h3>Œuvres reproduites sur le site</h3>
+      <div class="tableau-defilant" role="region" aria-label="Tableau des œuvres reproduites, défilement horizontal possible" tabindex="0">
+        <table>
+          <caption>Titre de l'œuvre, auteur, éditeur et année d'édition</caption>
+          <thead>
+            <tr>
+              <th scope="col">Titre de l'œuvre</th>
+              <th scope="col">Auteur</th>
+              <th scope="col">Éditeur</th>
+              <th scope="col">Année</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Taux de participation au dépistage organisé du cancer du sein (données départementales)</td>
+              <td>Santé publique France</td>
+              <td>Santé publique France / Assurance Maladie</td>
+              <td>2005 -  2025</td>
+            </tr>
+              <td>Image d'accueil (femmes tenant des rubans roses)</td>
+              <td>[À compléter]</td>
+              <td>[À compléter]</td>
+              <td>[À compléter]</td>
+            </tr>
+            <tr>
+              <td>Illustration « Solidarité féminine » (cinq mains)</td>
+              <td>[À compléter]</td>
+              <td>[À compléter]</td>
+              <td>[À compléter]</td>
+            </tr>
+            <tr>
+              <td>Illustration de mammographie</td>
+              <td>[À compléter]</td>
+              <td>[À compléter]</td>
+              <td>[À compléter]</td>
+            </tr>
+            <tr>
+              <td>Illustration d'autopalpation des seins</td>
+              <td>[À compléter]</td>
+              <td>[À compléter]</td>
+              <td>[À compléter]</td>
+            </tr>
+            <tr>
+              <td>Fond de carte OpenStreetMap (licence ODbL)</td>
+              <td>Contributeurs d'OpenStreetMap</td>
+              <td>OpenStreetMap Foundation</td>
+              <td>[À compléter]</td>
+            </tr>
+            <tr>
+              <td>Leaflet, bibliothèque de cartographie (licence BSD 2-Clause)</td>
+              <td>Volodymyr Agafonkin et contributeurs</td>
+              <td>Leaflet</td>
+              <td>2010</td>
+            </tr>
+            <tr>
+              <td>Police de caractères Montserrat (licence SIL Open Font)</td>
+              <td>Julieta Ulanovsky et contributeurs</td>
+              <td>Google Fonts</td>
+              <td>2011</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
+    <section aria-labelledby="titre-sources">
+      <h2 id="titre-sources">Sources des données</h2>
+      <p>Les données chiffrées présentées sur ce site proviennent des bases de données ouvertes officielles de Santé publique France et de l'Assurance Maladie.</p>
+      <p>Mayotte, la Corse-du-Sud (2A) et la Haute-Corse (2B) ne figurent pas dans les données utilisées et ne sont donc pas représentées.</p>
+    </section>
+
+    <section aria-labelledby="titre-ia">
+      <h2 id="titre-ia">Utilisation de l'intelligence artificielle</h2>
+      <p>Un outil d'intelligence artificielle générative a été utilisé uniquement pour reformuler certaines phrases des textes du site.</p>
+    </section>
+
+    <section aria-labelledby="titre-donnees">
+      <h2 id="titre-donnees">Données personnelles (RGPD)</h2>
+      <p>Ce site ne comporte ni formulaire, ni compte utilisateur, ni forum, et ne dépose aucun cookie de suivi : aucune donnée personnelle n'est collectée par l'éditeur. Pour afficher la carte et la police de caractères, votre navigateur contacte toutefois les serveurs d'OpenStreetMap et de Google Fonts, qui peuvent recevoir votre adresse IP.</p>
+      <p>Conformément au Règlement Général sur la Protection des Données (RGPD), en vigueur depuis mai 2018, vous disposez des droits suivants, à exercer auprès du délégué à la protection des données dont les coordonnées figurent plus haut :</p>
+      <ul>
+        <li>droit de modification : faire corriger des données fausses ou incomplètes ;</li>
+        <li>droit de retrait : retirer votre consentement à l'utilisation de vos données ;</li>
+        <li>droit à l'oubli : demander la suppression de vos données ;</li>
+        <li>droit à la portabilité : récupérer vos données dans un format exploitable.</li>
+      </ul>
+      <p>Vous pouvez également déposer une réclamation auprès de la Commission Nationale de l'Informatique et des Libertés (CNIL) sur <a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer">cnil.fr<span class="visually-hidden"> (nouvelle fenêtre)</span></a>.</p>
+    </section>
+
+    <section aria-labelledby="titre-reponse">
+      <h2 id="titre-reponse">Droit de réponse</h2>
+      <p>Toute personne nommée ou désignée sur ce site peut exercer son droit de réponse si les informations la concernant sont erronées. La demande doit être adressée directement à l'éditeur, qui dispose de trois jours pour publier la réponse.</p>
+      <p>Contact : ayana.ali@gmail.com</p>
+    </section>
+
+    <section aria-labelledby="titre-medical">
+      <h2 id="titre-medical">Avertissement médical</h2>
+      <p>Les informations partagées sur ce site ont une visée purement informative et de sensibilisation. Elles ne remplacent en aucun cas un avis, un diagnostic ou une consultation médicale auprès d'un professionnel de santé.</p>
+    </section>
   </main>
 
-  <nav class="bottom-nav">
+  <nav class="bottom-nav" aria-label="Navigation principale">
     <a href="index.html" class="nav-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#4a4949" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#4a4949" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
         <polyline points="9 22 9 12 15 12 15 22"></polyline>
       </svg>
@@ -65,7 +168,7 @@
     </a>
 
     <a href="carte.html" class="nav-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#4a4949" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#4a4949" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
         <line x1="8" y1="2" x2="8" y2="18"></line>
         <line x1="16" y1="6" x2="16" y2="22"></line>
@@ -74,7 +177,7 @@
     </a>
 
     <a href="comparer.html" class="nav-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#4a4949" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#4a4949" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <polyline points="16 3 21 8 16 13"></polyline>
         <line x1="21" y1="8" x2="3" y2="8"></line>
         <polyline points="8 21 3 16 8 11"></polyline>
@@ -84,7 +187,7 @@
     </a>
 
     <a href="essentiel.html" class="nav-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#4a4949" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#4a4949" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
         <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
       </svg>
@@ -92,5 +195,23 @@
     </a>
   </nav>
 
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <svg width="24" height="24" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M32 6C23 6 17 13 17 21C17 28 24 35 32 43L44 56L50 50L37 37C43 31 47 26 47 21C47 13 41 6 32 6ZM32 14C36 14 39 17 39 21C39 24 36 28 32 32C28 28 25 24 25 21C25 17 28 14 32 14Z" fill="#AB004C"/>
+          <path d="M27 37L14 50L20 56L32 43L27 37Z" fill="#C24366"/>
+        </svg>
+        <span>Demain sera rose</span>
+      </div>
+      <p class="footer-tagline">Mieux comprendre le dépistage du cancer du sein en France.</p>
+    </div>
+
+    <div class="footer-legal">
+      <p><a href="mentions.html" class="legal-link">Mentions légales &amp; sources</a></p>
+      <p><a href="plansite.html" class="legal-link">Plan du site</a></p>
+      <p class="footer-copy">© 2026 Demain Sera Rose — Tous droits réservés.</p>
+    </div>
+  </footer>
 </body>
 </html>

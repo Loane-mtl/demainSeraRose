@@ -278,7 +278,7 @@ font-family: 'Montserrat', sans-serif;
     line-height: 1.15;
   }
 
-p {
+p:where(:not(.site-footer p)) {
     display: block;
     width: 100%;
     max-width: 1100px;
@@ -410,7 +410,7 @@ p {
 /*Version tablette */
 @media (min-width: 600px) and (max-width: 1149px) {
 
-  p{
+  p:where(:not(.site-footer p)){
     font-size: 1.5rem;
   }
 
@@ -488,7 +488,7 @@ p {
     font-size: 1.5rem;
   }
 
-  span{
+  span:where(:not(.site-footer span)){
     font-size: 1.2rem;
   }
   
