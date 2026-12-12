@@ -4,22 +4,14 @@
     box-sizing: border-box;
 }
 
-:root {
+/*:root {
   --color-darkpink: #AB004C;       
   --color-primary: #C24366;      
   --font-title: 'Montserrat', sans-serif;
   --font-body: Helvetica, Arial, sans-serif;
-}
-
-
-/*.infos-topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1.5rem;
 }*/
 
-
+/* Lien « Retour à l'accueil » */
 .back-link {
   display: inline-flex;
   align-items: center;
@@ -35,14 +27,13 @@
 }
 
 /* Partie concernant le footer*/ 
-
 .site-footer {
   margin-top: 3.5rem;
   margin-left: -1.25rem;
   margin-right: -1.25rem;
   margin-bottom: 4rem;
   padding: 2.5rem 1.5rem;
-  background-color: #FCF0F5;
+  background-color: #fdf8fa;
   border-top: 2px solid #F7D4E3;
 }
 
@@ -51,14 +42,20 @@
   align-items: center;
   gap: 0.5rem;
   font-family: var(--font-title);
-  font-size: 1rem;
+  font-size: 1.2rem;
   font-weight: 700;
   color: var(--color-primary);
   margin-bottom: 15px;
 }
 
+.footer-logo img {
+  width: 48px;
+  height: auto;
+  border-radius: 15px;
+}
+
 .footer-tagline {
-  font-size: 0.85rem;
+  font-size: 1rem;
   color: #4a4949;
   margin-top: 0px;
   max-width: 320px;
@@ -84,7 +81,7 @@
 
 /* Page mentions légales */
 
-.legal-section {
+/*.legal-section {
   margin-bottom: 1.5rem;
 }
 
@@ -97,8 +94,9 @@
 
 .legal-section p {
   font-size: 0.92rem;
-}
+}*/
 
+/* Page L'essentiel */
 .infos-list {
   display: flex;
   flex-direction: column;
@@ -143,7 +141,6 @@
 }
 
 .info-content p {
-  font-family: var(--font-body);
   font-size: 0.92rem;
   line-height: 1.45;
   color: #222222;
@@ -179,7 +176,7 @@
   transform: rotate(12deg);
 }
 
-.legal-title {
+/*.legal-title {
   font-size: 2.1rem;
   line-height: 1.4; 
 }
@@ -188,14 +185,12 @@
   display: block;
   content: "";
   margin-top: 0.3rem;
-}
+}*/
 
 /* Version desktop */
 @media (min-width: 900px) {
 
   .infos-list {
-    float: none;
-    display: flex;
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: center;
@@ -212,14 +207,15 @@
   .info-card {
     width: 44%;
     min-height: 180px;
-    padding-top: 28px;
+    padding: 28px 24px;
+    /*padding-top: 28px;
     padding-right: 24px;
     padding-bottom: 28px;
     padding-left: 24px;
     margin-top: 0;
     margin-right: 0;
     margin-bottom: 0;
-    margin-left: 0;
+    margin-left: 0;*/
   }
   .info-content h2 {
     font-size: 1.2rem;
@@ -233,30 +229,32 @@
 
   /* Bloc rose  */
   .prevention-banner {
-    float: none;
+    /*float: none;*/
     display: flex;
     align-items: center;
     justify-content: center;
     width: 92%;
     min-height: 135px;
-    padding-top: 40px;
+    padding: 40px 28px;
+    margin: 16px auto;
+    /*padding-top: 40px;
     padding-right: 28px;
     padding-bottom: 40px;
     padding-left: 28px;
     margin-top: 16px;
     margin-right: auto;
     margin-bottom: 16px;
-    margin-left: auto;
+    margin-left: auto;*/
   }
 
   .prevention-banner p {
     font-size: 1.75rem;
     line-height: 1.35;
     text-align: center;
-    margin-top: 0;
+    /*margin-top: 0;
     margin-right: 0;
     margin-bottom: 0;
-    margin-left: 0;
+    margin-left: 0;*/
   }
 
 }
@@ -273,46 +271,65 @@
   }
 
    .prevention-banner {
-    float: none;
+    /*float: none;*/
     display: flex;
     align-items: center;
     justify-content: center;
     width: 100%;
     min-height: 135px;
-    padding-top: 40px;
+    padding: 40px 35px;
+    margin: 16px auto;
+    /*padding-top: 40px;
     padding-right: 35px;
     padding-bottom: 40px;
     padding-left: 35px;
     margin-top: 16px;
     margin-right: auto;
     margin-bottom: 16px;
-    margin-left: auto;
+    margin-left: auto;*/
   }
 
   .prevention-banner p {
     font-size: 1.75rem;
     line-height: 1.35;
     text-align: center;
-    margin-top: 0;
+    /*margin-top: 0;
     margin-right: 0;
     margin-bottom: 0;
-    margin-left: 0;
+    margin-left: 0;*/
   }
 
   .back-link span {
     font-size: 1.5rem;
   }
+
+  .footer-logo {
+    font-size: 1.45rem;
+  }
+
+   .footer-tagline {
+    font-size: 1.2rem;
+    max-width: 520px;
+  }
+
+  .legal-link {
+    font-size: 1.2rem;
+  }
+
+  .footer-copy {
+    font-size: 1.05rem;
+  }
 }
 
+/* Footer sur ordinateur*/
 @media (min-width: 1150px) {
   .site-footer {
     clear: both;
-    margin-top: 3.5rem;
+    /*margin-top: 3.5rem;*/
     margin-bottom: 0;
     margin-left: calc(-1.25rem - 8px);
     margin-right: calc(-1.25rem - 8px);
     padding: 3rem 1.5rem;
-    text-align: center;
   }
 
   .footer-brand,
@@ -323,17 +340,25 @@
   }
 
   .footer-logo {
-    justify-content: center;
+     font-size: 1.4rem;
   }
 
   .footer-tagline {
-    margin-left: auto;
-    margin-right: auto;
+    font-size: 1.25rem;     
+    max-width: 560px;
+  }
+
+   .legal-link {
+    font-size: 1.25rem;     
+  }
+
+  .footer-copy {
+    font-size: 1rem;  
   }
 }
 
 
-.footer-logo {
+/*.footer-logo {
   font-size: 1.2rem;
 }
 
@@ -391,4 +416,4 @@
   .footer-copy {
     font-size: 17px;
   }
-}
+}*/
