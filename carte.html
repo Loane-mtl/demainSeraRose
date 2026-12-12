@@ -1,336 +1,446 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Demain sera Rose - carte</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="ayana.css">
-  <link rel="stylesheet" href="carte-style.css">
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.css">
-	<script type="importmap">
-		{"imports": {"leaflet": "https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.js"}}
-	</script>
-</head>
-<body>
-  <header> 
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Demain sera rose - carte</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;0,800;0,900;1,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="ayana.css" />
+    <link rel="stylesheet" href="carte-style.css" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="image/icone-favori-Demain-sera-rose.png"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.css"
+    />
+    <script type="importmap">
+      {
+        "imports": {
+          "leaflet": "https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <a href="#contenu" class="skip-link">Aller au contenu</a>
+    <header>
+      <div class="logo-et-nom">
+        <img
+          src="image/logo-demainSeraRose.webp"
+          alt="Logo de Demain sera rose"
+          class="logo"
+        />
+        <a href="index.html" class="nom-site"> Demain sera rose </a>
+      </div>
+    </header>
 
-    <div class="logo-et-nom">
-      <img src="image/logo-demainSeraRose.webp" alt="Logo de Demain sera rose" class="logo">
-     <a href="index.html" class="nom-site"> Demain sera rose </a>
-    </div>
-  </header>
-
-<main>
-  <section>
+      <main id="contenu">
       <div>
-      <a href="index.html" class="back-link">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-  <polyline points="11 5 4 12 11 19"></polyline>
-  <line x1="20" y1="12" x2="4" y2="12"></line>
-</svg>
-        <span>Retour à l'accueil</span>
-      </a>
+        <a href="index.html" class="back-link">
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <polyline points="11 5 4 12 11 19"></polyline>
+            <line x1="20" y1="12" x2="4" y2="12"></line>
+          </svg>
+          <span>Retour à l'accueil</span>
+        </a>
       </div>
-      <h1 class="hero-title2">Le dépistage au niveau national </h1>
+      <h1 class="hero-title2">Le dépistage au niveau national</h1>
 
-      <p>Cette carte permet de visualiser les taux de participation au dépistage organisé du cancer du sein en France et dans les DROM. Sélectionnez une année pour suivre leur évolution et comparer les départements.</p>
-      
+      <p>
+        Cette carte permet de visualiser les taux de participation au dépistage
+        organisé du cancer du sein en France et dans les DROM*. Sélectionnez une
+        année pour suivre leur évolution et comparer les départements.
+      </p>
+
       <div class="selecteur-annee">
-  <label for="annee">Sélectionner une année :</label>
-  <select id="annee">
-  <option value="" disabled selected>De 2005 à 2025</option>
-  <option value="2025">2025</option>
-  <option value="2024">2024</option>
-  <option value="2023">2023</option>
-  <option value="2022">2022</option>
-  <option value="2021">2021</option>
-  <option value="2020">2020</option>
-  <option value="2019">2019</option>
-  <option value="2018">2018</option>
-  <option value="2017">2017</option>
-  <option value="2016">2016</option>
-  <option value="2015">2015</option>
-  <option value="2014">2014</option>
-  <option value="2013">2013</option>
-  <option value="2012">2012</option>
-  <option value="2011">2011</option>
-  <option value="2010">2010</option>
-  <option value="2009">2009</option>
-  <option value="2008">2008</option>
-  <option value="2007">2007</option>
-  <option value="2006">2006</option>
-  <option value="2005">2005</option>
-</select>
-</div>
-
-<p id="titre-filtres" class="filtres-titre">Masquer ou afficher un niveau :</p>
-<div class="filtres" aria-label="Filtrer par niveau de participation">
-  <button type="button" class="filtre-btn filtre-faible" value="faible" aria-pressed="true">Faible</button>
-  <button type="button" class="filtre-btn filtre-moyen" value="moyen" aria-pressed="true">Moyen</button>
-  <button type="button" class="filtre-btn filtre-eleve"  value="eleve" aria-pressed="true">Élevé</button>
-</div>
-  </section>
-
-    <section aria-label="Carte et localisation">
-      <div id="map" class="carte-box"></div>
-    </section>
-
-    <section class="legende" aria-labelledby="titre-legende">
-  <h2 id="titre-legende">Légende :</h2>
-  <p class="legende-intro">Plus l'aréole est grande et foncée, plus la participation est élevée.</p>
-
-  <p class="legende-note">Touchez un point pour voir le détail du taux de participation.</p>
-
-  <div class="legende-niveaux">
-    <div class="legende-niveau">
-      <div class="sein faible">
-        <div class="areole"><div class="mamelon"></div></div>
+        <label for="annee">Sélectionner une année :</label>
+        <select id="annee">
+          <option value="" disabled selected>De 2005 à 2025</option>
+          <option value="2025">2025</option>
+          <option value="2024">2024</option>
+          <option value="2023">2023</option>
+          <option value="2022">2022</option>
+          <option value="2021">2021</option>
+          <option value="2020">2020</option>
+          <option value="2019">2019</option>
+          <option value="2018">2018</option>
+          <option value="2017">2017</option>
+          <option value="2016">2016</option>
+          <option value="2015">2015</option>
+          <option value="2014">2014</option>
+          <option value="2013">2013</option>
+          <option value="2012">2012</option>
+          <option value="2011">2011</option>
+          <option value="2010">2010</option>
+          <option value="2009">2009</option>
+          <option value="2008">2008</option>
+          <option value="2007">2007</option>
+          <option value="2006">2006</option>
+          <option value="2005">2005</option>
+        </select>
       </div>
-      <strong>Faible</strong>
-      <span>(< 35 %)</span>
-    </div>
 
-    <div class="legende-niveau">
-      <div class="sein moyen">
-        <div class="areole"><div class="mamelon"></div></div>
+      <p id="titre-filtres" class="filtres-titre">
+        Masquer ou afficher un niveau :
+      </p>
+      <div class="filtres" aria-label="Filtrer par niveau de participation">
+        <button
+          type="button"
+          class="filtre-btn filtre-faible"
+          value="faible"
+          aria-pressed="true"
+        >
+          Faible
+        </button>
+        <button
+          type="button"
+          class="filtre-btn filtre-moyen"
+          value="moyen"
+          aria-pressed="true"
+        >
+          Moyen
+        </button>
+        <button
+          type="button"
+          class="filtre-btn filtre-eleve"
+          value="eleve"
+          aria-pressed="true"
+        >
+          Élevé
+        </button>
       </div>
-      <strong>Moyen</strong>
-      <span>(entre 35 % - 50 %)</span>
-    </div>
 
-    <div class="legende-niveau">
-      <div class="sein eleve">
-        <div class="areole"><div class="mamelon"></div></div>
+      <section aria-label="Carte et localisation">
+        <div id="map" class="carte-box"></div>
+      </section>
+
+      <section class="legende" aria-labelledby="titre-legende">
+        <h2 id="titre-legende">Légende :</h2>
+        <p class="legende-intro">
+          Plus l'aréole est grande et foncée, plus la participation est élevée.
+        </p>
+
+        <p class="legende-note">
+          Touchez un point pour voir le détail du taux de participation.
+        </p>
+
+        <div class="legende-niveaux">
+          <div class="legende-niveau">
+            <div class="sein faible">
+              <div class="areole"><div class="mamelon"></div></div>
+            </div>
+            <strong>Faible</strong>
+            <span>(moins de 35 %)</span>
+          </div>
+
+          <div class="legende-niveau">
+            <div class="sein moyen">
+              <div class="areole"><div class="mamelon"></div></div>
+            </div>
+            <strong>Moyen</strong>
+            <span>(entre 35 % - 50 %)</span>
+          </div>
+
+          <div class="legende-niveau">
+            <div class="sein eleve">
+              <div class="areole"><div class="mamelon"></div></div>
+            </div>
+            <strong>Élevé</strong>
+            <span>(plus de 50 %)</span>
+          </div>
+        </div>
+      </section>
+
+      <p class="mention-donnees">
+        *Mayotte, la Corse-du-Sud (2A) et la Haute-Corse (2B) ne sont
+        malheureusement pas représentées : ces territoires ne figurent pas dans
+        les données utilisées.
+      </p>
+
+      <div class="cta-wrapper">
+        <a href="comparer.html" class="cta-button">
+          Comparer les départements
+        </a>
       </div>
-      <strong>Élevé</strong>
-      <span>(> 50 %)</span>
-    </div>
-  </div>
+    </main>
 
-  
-</section>
+    <script type="module">
+      import { LeafletMap, TileLayer, Marker, DivIcon } from "leaflet";
 
-<p class="mention-donnees">
-  *Mayotte, la Corse-du-Sud (2A) et la Haute-Corse (2B) ne sont malheureusement pas représentées : ces territoires ne figurent pas dans les données utilisées.
-</p>
+      //const anneeDebut = 2005;
+      //const anneeFin = 2025;
+      const tailleCercle = 20;
+      const echelle = 0.34;
 
-<div class="cta-wrapper">
-      <a href="comparer.html" class="cta-button">
-        Comparer les départements
-      </a>
-    </div>
+      let departements = [];
+      let marqueurs = [];
+      let compteur = 0;
+      let niveauxActifs = ["faible", "moyen", "eleve"];
 
-  </main>
+      // Création de la carte
+      const map = new LeafletMap("map").setView([46.603354, 1.888334], 5);
 
+      new TileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution:
+          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      }).addTo(map);
 
-<script type="module">
-import { LeafletMap, TileLayer, Marker, DivIcon } from 'leaflet';
+      // Élaboration des niveaux et classes selon le taux
+      function trouverNiveau(taux) {
+        if (taux < 35) {
+          return "Faible";
+        } else if (taux <= 50) {
+          return "Moyen";
+        } else {
+          return "Élevé";
+        }
+      }
 
-const anneeDebut = 2005;
-const anneeFin = 2025;
-const tailleCercle = 20;
-const echelle = 0.34;
+      function trouverClasse(taux) {
+        if (taux < 35) {
+          return "faible";
+        } else if (taux <= 50) {
+          return "moyen";
+        } else {
+          return "eleve";
+        }
+      }
 
-let departements = [];   
-let marqueurs = [];      
-let compteur = 0; 
-let niveauxActifs = ['faible', 'moyen', 'eleve'];  
+      // Fonction permettant de créer notre datavisualisation (cercles formant un sein)
+      function creerIcone(rayon, taux) {
+        const tailleAreole = rayon * echelle;
+        const classe = trouverClasse(taux);
 
-// Création de la carte
-const map = new LeafletMap('map').setView([46.603354, 1.888334], 5);
+        const html =
+          '<div class="sein ' +
+          classe +
+          '">' +
+          '<div class="areole" style="width:' +
+          tailleAreole +
+          "px; height:" +
+          tailleAreole +
+          'px">' +
+          '<div class="mamelon"></div>' +
+          "</div>" +
+          "</div>";
 
-new TileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-  maxZoom: 19,
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-}).addTo(map);
+        // Pour rédiger cette partie du code nous avons utilisé le tutoriel de Leaflet https://leafletjs.com/examples/custom-icons/
 
-// Élaboration des niveaux et classes selon le taux 
-function trouverNiveau(taux) {
-  if (taux < 35) {
-    return 'Faible';
-  } else if (taux <= 50) {
-    return 'Moyen';
-  } else {
-    return 'Élevé';
-  }
-}
+        return new DivIcon({
+          className: "",
+          html: html,
+          iconSize: [tailleCercle, tailleCercle],
+        });
+      }
 
-function trouverClasse(taux) {
-  if (taux < 35) {
-    return 'faible';
-  } else if (taux <= 50) {
-    return 'moyen';
-  } else {
-    return 'eleve';
-  }
-}
+      // Afficher un département selon l'année choisie
 
-// Fonction permettant de créer notre datavisualisation (cercles formant un sein)
-function creerIcone(rayon, taux) {
-  const tailleAreole = rayon * echelle;
-  const classe = trouverClasse(taux);
+      function afficherDepartement(departement, annee) {
+        const donnees = departement.annees[annee];
 
-  const html =
-    '<div class="sein ' + classe + '">' +
-      '<div class="areole" style="width:' + tailleAreole + 'px; height:' + tailleAreole + 'px">' +
-        '<div class="mamelon"></div>' +
-      '</div>' +
-    '</div>';
+        if (!donnees || donnees.taux == null) {
+          return;
+        }
 
-// Pour rédiger cette partie du code nous avons utilisé le tutoriel de Leaflet https://leafletjs.com/examples/custom-icons/ 
+        const taux = donnees.taux;
+        const rayon = donnees.rayon;
 
-    return new DivIcon({
-  className: '',
-  html: html,
-  iconSize: [tailleCercle, tailleCercle]
-});
-}
+        const niveau = trouverClasse(taux);
 
-// Afficher un département selon l'année choisie
+        if (!niveauxActifs.includes(niveau)) {
+          return;
+        }
 
-function afficherDepartement(departement, annee) {
-  const donnees = departement.annees[annee];  
+        const marqueur = new Marker(departement.coords, {
+          icon: creerIcone(rayon, taux),
+        });
+        marqueur.addTo(map);
 
-  if (!donnees || donnees.taux == null) {
-    return;
-  }
+        const tauxAffiche = String(taux).replace(".", ",");
 
-  const taux = donnees.taux;
-  const rayon = donnees.rayon;
+        const texte =
+          "<strong>" +
+          departement.nom +
+          " (" +
+          departement.code +
+          ")</strong><br>" +
+          annee +
+          " : " +
+          tauxAffiche +
+          " % (" +
+          trouverNiveau(taux) +
+          ")";
 
-  const niveau = trouverClasse(taux);
+        marqueur.bindPopup(texte);
 
-if (!niveauxActifs.includes(niveau)) {
-  return;
-}
+        marqueurs.push(marqueur);
+      }
 
-  const marqueur = new Marker(departement.coords, { icon: creerIcone(rayon, taux) });
-  marqueur.addTo(map);
+      // Effacer puis redessiner la carte
+      function afficherCarte(annee) {
+        for (let i = 0; i < marqueurs.length; i++) {
+          marqueurs[i].remove();
+        }
+        marqueurs = [];
 
-   const tauxAffiche = String(taux).replace('.', ',');  
+        if (annee === "") {
+          return;
+        }
 
-  const texte =
-    '<strong>' + departement.nom + ' (' + departement.code + ')</strong><br>' +
-    annee + ' : ' + tauxAffiche + ' % (' + trouverNiveau(taux) + ')';
+        for (let i = 0; i < departements.length; i++) {
+          afficherDepartement(departements[i], annee);
+        }
+      }
 
-  marqueur.bindPopup(texte);
+      // Quand on choisit une année, on redessine la carte avec cette année
+      const liste = document.getElementById("annee");
 
-  marqueurs.push(marqueur);
-}
+      liste.addEventListener("change", function () {
+        afficherCarte(liste.value);
+      });
 
-// Effacer puis redessiner la carte
-function afficherCarte(annee) {
-  for (let i = 0; i < marqueurs.length; i++) {
-    marqueurs[i].remove();
-  }
-  marqueurs = [];
+      // Filtres sous forme de boutons
+      const boutons = document.querySelectorAll(".filtre-btn");
 
-  if (annee === '') {
-    return; 
-  }
+      for (let i = 0; i < boutons.length; i++) {
+        boutons[i].addEventListener("click", function () {
+          const niveau = this.value;
 
-  for (let i = 0; i < departements.length; i++) {
-    afficherDepartement(departements[i], annee);
-  }
-}
+          if (niveauxActifs.includes(niveau)) {
+            const position = niveauxActifs.indexOf(niveau);
+            niveauxActifs.splice(position, 1);
+            this.setAttribute("aria-pressed", "false");
+          } else {
+            niveauxActifs.push(niveau);
+            this.setAttribute("aria-pressed", "true");
+          }
 
-// Quand on choisit une année, on redessine la carte avec cette année
-const liste = document.getElementById('annee');
+          afficherCarte(liste.value);
+        });
+      }
 
-liste.addEventListener('change', function () {
-  afficherCarte(liste.value);
-});
+      // Charger le fichier JSON, fichier coder avec l'aide de l'IA, lien vers la conversation :https://share.gemini.google/buTcj877k9mH
 
-// Filtres sous forme de boutons
-const boutons = document.querySelectorAll('.filtre-btn');
+      const reponse = await fetch("depistage.json");
+      departements = await reponse.json();
 
-for (let i = 0; i < boutons.length; i++) {
-  boutons[i].addEventListener('click', function () {
-    const niveau = this.value; 
-
-    if (niveauxActifs.includes(niveau)) {
-      const position = niveauxActifs.indexOf(niveau);
-      niveauxActifs.splice(position, 1);
-      this.setAttribute('aria-pressed', 'false');
-    } else {
-      niveauxActifs.push(niveau);
-      this.setAttribute('aria-pressed', 'true');
-    }
-
-    afficherCarte(liste.value);   
-  });
-}
-
-// Charger le fichier JSON, fichier coder avec l'aide de l'IA, lien vers la conversation :https://share.gemini.google/buTcj877k9mH 
-
-const reponse = await fetch('depistage.json');
-departements = await reponse.json();
-
-afficherCarte(liste.value);
-</script>
+      afficherCarte(liste.value);
+    </script>
 
     <nav class="bottom-nav" aria-label="Navigation principale">
-  <a href="index.html" class="nav-item">
-    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#4a4949" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-      <polyline points="9 22 9 12 15 12 15 22"></polyline>
-    </svg>
-    <span>Accueil</span>
-  </a>
-
-    <a href="carte.html" class="nav-item active" aria-current="page">
-    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#AB004C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
-      <line x1="8" y1="2" x2="8" y2="18"></line>
-      <line x1="16" y1="6" x2="16" y2="22"></line>
-    </svg>
-    <span>Carte</span>
-  </a>
-
-    <a href="comparer.html" class="nav-item">
-    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#4a4949" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <polyline points="16 3 21 8 16 13"></polyline>
-      <line x1="21" y1="8" x2="3" y2="8"></line>
-      <polyline points="8 21 3 16 8 11"></polyline>
-      <line x1="3" y1="16" x2="21" y2="16"></line>
-    </svg>
-    <span>Comparer</span>
-  </a>
-
-    <a href="essentiel.html" class="nav-item">
-    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#4a4949" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
-      <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
-    </svg>
-    <span>L'essentiel</span>
-  </a>
-</nav>
-
-<footer class="site-footer">
-    <div class="footer-brand">
-      <div class="footer-logo">
-        <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
-          <path d="M32 6C23 6 17 13 17 21C17 28 24 35 32 43L44 56L50 50L37 37C43 31 47 26 47 21C47 13 41 6 32 6ZM32 14C36 14 39 17 39 21C39 24 36 28 32 32C28 28 25 24 25 21C25 17 28 14 32 14Z" fill="#AB004C"/>
-          <path d="M27 37L14 50L20 56L32 43L27 37Z" fill="#C24366"/>
+      <a href="index.html" class="nav-item">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#4a4949"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
         </svg>
-        <span>Demain sera rose</span>
+        <span>Accueil</span>
+      </a>
+
+      <a href="carte.html" class="nav-item active" aria-current="page">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#AB004C"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <polygon
+            points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"
+          ></polygon>
+          <line x1="8" y1="2" x2="8" y2="18"></line>
+          <line x1="16" y1="6" x2="16" y2="22"></line>
+        </svg>
+        <span>Carte</span>
+      </a>
+
+      <a href="comparer.html" class="nav-item">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#4a4949"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <polyline points="16 3 21 8 16 13"></polyline>
+          <line x1="21" y1="8" x2="3" y2="8"></line>
+          <polyline points="8 21 3 16 8 11"></polyline>
+          <line x1="3" y1="16" x2="21" y2="16"></line>
+        </svg>
+        <span>Comparer</span>
+      </a>
+
+      <a href="essentiel.html" class="nav-item">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#4a4949"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+        </svg>
+        <span>L'essentiel</span>
+      </a>
+    </nav>
+
+    <footer class="site-footer">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+            <path
+              d="M32 6C23 6 17 13 17 21C17 28 24 35 32 43L44 56L50 50L37 37C43 31 47 26 47 21C47 13 41 6 32 6ZM32 14C36 14 39 17 39 21C39 24 36 28 32 32C28 28 25 24 25 21C25 17 28 14 32 14Z"
+              fill="#AB004C"
+            />
+            <path d="M27 37L14 50L20 56L32 43L27 37Z" fill="#C24366" />
+          </svg>
+          <span>Demain sera rose</span>
+        </div>
+        <p class="footer-tagline">
+          Mieux comprendre le dépistage du cancer du sein en France.
+        </p>
       </div>
-      <p class="footer-tagline">Mieux comprendre le dépistage du cancer du sein en France.</p>
-    </div>
 
-   
-
-   <div class="footer-legal">
-      <p><a href="mentions.html" class="legal-link">Mentions légales</a></p>
-      <p><a href="plansite.html" class="legal-link">Plan du site</a></p>
-      <p><a href="sources.html" class="legal-link">Crédits et sources</a></p>
-      <p class="footer-copy">© 2026 Demain Sera Rose</p>
-    </div>
-  </footer>
-    
-</body>
+      <div class="footer-legal">
+        <p><a href="mentions.html" class="legal-link">Mentions légales</a></p>
+        <p><a href="plansite.html" class="legal-link">Plan du site</a></p>
+        <p><a href="sources.html" class="legal-link">Crédits et sources</a></p>
+        <p class="footer-copy">© 2026 Demain Sera Rose</p>
+      </div>
+    </footer>
+  </body>
 </html>
