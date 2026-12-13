@@ -186,8 +186,6 @@
     <script type="module">
       import { LeafletMap, TileLayer, Marker, DivIcon } from "leaflet";
 
-      //const anneeDebut = 2005;
-      //const anneeFin = 2025;
       const tailleCercle = 20;
       const echelle = 0.34;
 
@@ -339,7 +337,7 @@
         });
       }
 
-      // Charger le fichier JSON, fichier coder avec l'aide de l'IA, lien vers la conversation :https://share.gemini.google/buTcj877k9mH
+      // Charger le fichier JSON, fichier coder avec l'aide de l'IA, lien vers la conversation https://share.gemini.google/9AdjTflJCs16
 
       const reponse = await fetch("depistage.json");
       departements = await reponse.json();

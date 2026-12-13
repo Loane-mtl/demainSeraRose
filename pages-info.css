@@ -8,8 +8,6 @@
 .page-info {
   max-width: 60rem;
   margin: 0 auto;
-  /*margin-left: auto;
-  margin-right: auto;*/
 }
 
 .page-titre {
@@ -28,13 +26,6 @@
   color: var(--color-darkpink);
   margin: 2rem 0 0.75rem;
 }
-
-/*.page-info h3 {
-  font-family: var(--font-title);
-  font-weight: 700;
-  font-size: 1.05rem;
-  margin: 1.25rem 0 0.5rem;
-}*/
 
 .page-info p {
   margin: 0 0 0.9rem;
@@ -71,23 +62,8 @@
   min-height: 44px;
 }
 
-/*.plan-liste p {
-  margin: 0;
-  font-size: 0.9em;
-  color: #333333;
-}*/
 
-
-/*.fiche dt {
-  font-weight: 700;
-  margin-top: 0.75rem;
-}
-
-.fiche dd {
-  margin: 0.15rem 0 0;
-}*/
-
-/* Titre de l'œuvre, auteur, éditeur et année d'édition*/
+/*Tableau titre de l'œuvre, auteur, éditeur et année d'édition*/
 .tableau-defilant {
   overflow-x: auto;
   margin: 0.75rem 0 1.25rem;
@@ -135,10 +111,6 @@
     font-size: 1.7rem;
   }
 
-  .page-info h3 {
-    font-size: 1.4rem;
-  }
-
   .tableau-defilant table {
     font-size: 0.8em;
   }
@@ -156,44 +128,12 @@
     margin-top: 2.5rem;
   }
 
-  .page-info h3 {
-    font-size: 1.2rem;
-  }
-
   .plan-liste a {
     font-size: 1.2rem;
   }
-
-  /*.fiche {
-    display: grid;
-    grid-template-columns: 17rem 1fr;
-    column-gap: 1.5rem;
-  }
-
-  .fiche dt {
-    margin-top: 0;
-    padding: 0.4rem 0;
-  }
-
-  .fiche dd {
-    margin: 0;
-    padding: 0.4rem 0;
-  }*/
 
   .tableau-defilant table {
     min-width: 0;
     font-size: 0.9em;
   }
 }
-
-/*.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}*/

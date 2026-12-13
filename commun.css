@@ -4,13 +4,6 @@
     box-sizing: border-box;
 }
 
-/*:root {
-  --color-darkpink: #AB004C;       
-  --color-primary: #C24366;      
-  --font-title: 'Montserrat', sans-serif;
-  --font-body: Helvetica, Arial, sans-serif;
-}*/
-
 /* Lien « Retour à l'accueil » */
 .back-link {
   display: inline-flex;
@@ -78,23 +71,6 @@
 .legal-link:hover {
   color: var(--color-darkpink);
 }
-
-/* Page mentions légales */
-
-/*.legal-section {
-  margin-bottom: 1.5rem;
-}
-
-.legal-section h2 {
-  font-family: var(--font-title);
-  font-size: 1.1rem;
-  font-weight: 800;
-  color: var(--color-darkpink);
-}
-
-.legal-section p {
-  font-size: 0.92rem;
-}*/
 
 /* Page L'essentiel */
 .infos-list {
@@ -176,17 +152,6 @@
   transform: rotate(12deg);
 }
 
-/*.legal-title {
-  font-size: 2.1rem;
-  line-height: 1.4; 
-}
-
-.legal-title br {
-  display: block;
-  content: "";
-  margin-top: 0.3rem;
-}*/
-
 /* Version desktop */
 @media (min-width: 900px) {
 
@@ -208,15 +173,8 @@
     width: 44%;
     min-height: 180px;
     padding: 28px 24px;
-    /*padding-top: 28px;
-    padding-right: 24px;
-    padding-bottom: 28px;
-    padding-left: 24px;
-    margin-top: 0;
-    margin-right: 0;
-    margin-bottom: 0;
-    margin-left: 0;*/
   }
+
   .info-content h2 {
     font-size: 1.2rem;
     margin-bottom: 8px;
@@ -229,7 +187,6 @@
 
   /* Bloc rose  */
   .prevention-banner {
-    /*float: none;*/
     display: flex;
     align-items: center;
     justify-content: center;
@@ -237,24 +194,12 @@
     min-height: 135px;
     padding: 40px 28px;
     margin: 16px auto;
-    /*padding-top: 40px;
-    padding-right: 28px;
-    padding-bottom: 40px;
-    padding-left: 28px;
-    margin-top: 16px;
-    margin-right: auto;
-    margin-bottom: 16px;
-    margin-left: auto;*/
   }
 
   .prevention-banner p {
     font-size: 1.75rem;
     line-height: 1.35;
     text-align: center;
-    /*margin-top: 0;
-    margin-right: 0;
-    margin-bottom: 0;
-    margin-left: 0;*/
   }
 
 }
@@ -271,7 +216,6 @@
   }
 
    .prevention-banner {
-    /*float: none;*/
     display: flex;
     align-items: center;
     justify-content: center;
@@ -279,24 +223,12 @@
     min-height: 135px;
     padding: 40px 35px;
     margin: 16px auto;
-    /*padding-top: 40px;
-    padding-right: 35px;
-    padding-bottom: 40px;
-    padding-left: 35px;
-    margin-top: 16px;
-    margin-right: auto;
-    margin-bottom: 16px;
-    margin-left: auto;*/
   }
 
   .prevention-banner p {
     font-size: 1.75rem;
     line-height: 1.35;
     text-align: center;
-    /*margin-top: 0;
-    margin-right: 0;
-    margin-bottom: 0;
-    margin-left: 0;*/
   }
 
   .back-link span {
@@ -309,7 +241,7 @@
 
    .footer-tagline {
     font-size: 1.2rem;
-    max-width: 520px;
+    max-width: none;
   }
 
   .legal-link {
@@ -325,7 +257,6 @@
 @media (min-width: 1150px) {
   .site-footer {
     clear: both;
-    /*margin-top: 3.5rem;*/
     margin-bottom: 0;
     margin-left: calc(-1.25rem - 8px);
     margin-right: calc(-1.25rem - 8px);
@@ -356,64 +287,3 @@
     font-size: 1rem;  
   }
 }
-
-
-/*.footer-logo {
-  font-size: 1.2rem;
-}
-
-.footer-logo svg {
-  width: 1.5em;
-  height: 1.5em;
-}
-
-.footer-tagline {
-  font-size: 1rem;
-  line-height: 1.6;
-}
-
-.legal-link {
-  font-size: 1.05rem;
-}
-
-.footer-copy {
-  font-size: 0.9rem;
-}
-
-@media (min-width: 600px) and (max-width: 1149px) {
-  .footer-logo {
-    font-size: 1.45rem;
-  }
-
-  .footer-tagline {
-    font-size: 1.2rem;
-    max-width: 520px;
-  }
-
-  .legal-link {
-    font-size: 1.2rem;
-  }
-
-  .footer-copy {
-    font-size: 1.05rem;
-  }
-}
-
-@media (min-width: 1150px) {
-  .footer-logo {
-    font-size: 23px;
-  }
-
-  .footer-tagline {
-    font-size: 20px;
-    max-width: 560px;
-  }
-
-  .legal-link {
-    font-size: 20px;
-  }
-
-  .footer-copy {
-    font-size: 17px;
-  }
-}*/

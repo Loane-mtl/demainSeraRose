@@ -5,13 +5,6 @@
 }
 
 :root {
-  /*--rose-fonce: #ab004c;
-  --rose-moyen: #d63a78;
-  --rose-clair: #e8749c;
-  --rose-fond: #fbeef2;
-  --rose-pastille: #f0d9e0;
-  --peau: #fbe3d0;
-  --peau-bord: #d9a98f;*/
   --sein-taille: 20px; 
 }
 
@@ -43,7 +36,6 @@ body {
 .sein {
   width: var(--sein-taille);
   height: var(--sein-taille);
-  /*box-sizing: border-box;*/
   border-radius: 50%;
   background: var(--peau);
   border: 1.5px solid var(--peau-bord);
@@ -214,28 +206,22 @@ font-family: var(--font-title);
   font-size: 0.95rem;
 }
 
-.legende .faible .areole {
-  width: 22px;
-  height: 22px;
+.legende .areole {
+  height: auto;
+  aspect-ratio: 1;
 }
 
-.legende .moyen .areole {
-  width: 38px;
-  height: 38px;
-}
+.legende .faible .areole { width: 54%; }
+.legende .moyen .areole  { width: 64%; }
+.legende .eleve .areole  { width: 76%; }
 
-.legende .eleve .areole {
-  width: 54px;
-  height: 54px;
+.legende .mamelon {
+  width: 12px;
+  height: 12px;
 }
 
 .legende .sein {
   --sein-taille: 72px;
-}
-
-.legende .mamelon {
-  width: 10px;
-  height: 10px;
 }
 
 .legende-note {
@@ -268,158 +254,8 @@ font-family: var(--font-title);
   }
 }
 
-/* Version desktop 
-@media (min-width: 1150px) {
 
-  body {
-    padding-top: 100px;
-   padding-bottom: 0;
-    font-size: 1.15rem;
-  
-  }
-
-  .hero-title2 {
-    display: block;
-    width: 100%;
-    max-width: 900px;
-    margin-top: 24px;
-    margin-right: 0;
-    margin-bottom: 16px;
-    margin-left: 0;
-    font-size: 3.2rem;
-    line-height: 1.15;
-  }
-
-p:where(:not(.site-footer p)) {
-    display: block;
-    width: 100%;
-    max-width: 1100px;
-    margin-top: 0;
-    margin-right: 0;
-    margin-bottom: 24px;
-    margin-left: 0;
-    font-size: 1.2rem;
-    line-height: 1.65;
-  }
-
-  /* Liste déroulante 
-  .selecteur-annee {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    max-width: 600px;
-    margin-top: 0;
-    margin-right: 0;
-    margin-bottom: 24px;
-    margin-left: 0;
-    padding-top: 8px;
-    padding-right: 0;
-    padding-bottom: 16px;
-    padding-left: 0;
-    gap: 8px;
-  }
-
-  .selecteur-annee label {
-    font-size: 1.1rem;
-  }
-
-  .selecteur-annee select {
-    width: 100%;
-    max-width: 580px;
-    padding-top: 14px;
-    padding-right: 18px;
-    padding-bottom: 14px;
-    padding-left: 18px;
-    font-size: 1.1rem;
-  }
-
-  /* Boutons de filtres 
-  .filtres-titre {
-    font-size: 1.1rem;
-    margin-top: 0;
-    margin-bottom: 12px;
-  }
-
-  .filtres {
-    display: flex;
-    gap: 14px;
-    margin-bottom: 24px;
-  }
-
-  .filtre-btn {
-    padding-top: 12px;
-    padding-right: 24px;
-    padding-bottom: 12px;
-    padding-left: 24px;
-    font-size: 1.05rem;
-    gap: 12px;
-  }
-
-  .filtre-btn::before {
-    width: 16px;
-    height: 16px;
-  }
-
-
- /* Carte de France et DROM 
- .carte-box {
-    width: 70%;
-    max-width: 1360px;
-    height: 680px;
-    margin-top: 0;
-    margin-right: auto;
-    margin-bottom: 32px;
-    margin-left: auto;
-  }
-
-  /* Légende de la carte 
-  .legende {
-    padding-top: 28px;
-    padding-right: 24px;
-    padding-bottom: 28px;
-    padding-left: 24px;
-    margin-top: 24px;
-    margin-bottom: 24px;
-  }
-
-  .legende h2 {
-    font-size: 1.4rem;
-    margin-top: 0;
-    margin-bottom: 8px;
-  }
-
-  .legende-intro {
-    font-size: 1.1rem;
-    margin-top: 0;
-  }
-
-  .legende-niveaux {
-    gap: 24px;
-    margin-bottom: 26px;
-  }
-
-  .legende-niveau {
-    font-size: 1rem;
-    gap: 4px;
-  }
-
-  .legende-niveau strong {
-    margin-top: 10px;
-    font-size: 1.15rem;
-  }
-
-  .legende .sein {
-    --sein-taille: 96px;
-  }
-
-  .legende-note {
-    margin-bottom:30px;
-    font-size: 1.1rem;
-  }
-  
-}*/
-
-/* Tablette et ordinateur : ce qui est identique */
+/* Tablette et ordinateur, ce qui est identique */
 @media (min-width: 600px) {
   .carte-box {
     width: 70%;
@@ -464,6 +300,11 @@ p:where(:not(.site-footer p)) {
   .legende-note {
     margin-bottom: 30px;
   }
+
+  .legende .mamelon {
+  width: 18px;
+  height: 18px;
+}
 }
 
 
@@ -484,67 +325,18 @@ p:where(:not(.site-footer p)) {
   }
 
    .filtre-btn {
-    /*padding-top: 12px;
-    padding-right: 24px;
-    padding-bottom: 12px;
-    padding-left: 24px;
-     gap: 12px;*/
     font-size: 1rem;
   }
 
-  /* Carte de France et DROM 
- .carte-box {
-    width: 70%;
-    max-width: 1360px;
-    height: 680px;
-    margin-top: 0;
-    margin-right: auto;
-    margin-bottom: 32px;
-    margin-left: auto;
-  }*/
-
-  /* Légende de la carte 
-  .legende {
-    padding-top: 28px;
-    padding-right: 24px;
-    padding-bottom: 28px;
-    padding-left: 24px;
-    margin-top: 24px;
-    margin-bottom: 24px;
-  }*/
-
   .legende h2 {
     font-size: 1.2rem;
-    /*margin-top: 0;
-    margin-bottom: 8px;*/
   }
 
   .legende-intro {
     font-size: 1.5rem;
-    /*margin-top: 0;*/
   }
-
-  /*.legende-niveaux {
-    gap: 24px;
-    margin-bottom: 26px;
-  }
-
-  .legende-niveau {
-    font-size: 1rem;
-    gap: 4px;
-  }
-
-  .legende-niveau strong {
-    margin-top: 10px;
-    font-size: 1.15rem;
-  }
-
-  .legende .sein {
-    --sein-taille: 96px;
-  }*/
 
   .legende-note {
-    /*margin-bottom:30px;*/
     font-size: 1.5rem;
   }
 
