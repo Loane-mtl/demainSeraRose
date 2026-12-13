@@ -3,13 +3,14 @@
 ::before {
     box-sizing: border-box;
 }
-:root {
+/*:root {
   --color-darkpink: #AB004C;       
   --color-primary: #C24366;      
   --font-title: 'Montserrat', sans-serif;
   --font-body: Helvetica, Arial, sans-serif;
-}
+}*/
 
+/* Contour quand on navigue au clavier */
 a:focus-visible,
 button:focus-visible {
   outline: 3px solid var(--color-darkpink);
@@ -17,6 +18,7 @@ button:focus-visible {
   border-radius: 8px;
 }
 
+/* Lien d'évitement « Aller au contenu » 
 .skip-link {
   position: absolute;
   left: 1rem;
@@ -33,7 +35,17 @@ button:focus-visible {
 }
 
 .skip-link:focus { top: 1rem; }
+
+/* Transitions */
 .info-card,
+.feature-num,
+.cta-button,
+.back-link svg,
+.nav-item svg {
+  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+/*.info-card,
 .feature-num,
 .cta-button,
 .nav-item,
@@ -45,12 +57,12 @@ button:focus-visible {
   transition: transform 0.25s ease, box-shadow 0.25s ease,
               background-color 0.25s ease, color 0.25s ease,
               filter 0.25s ease, stroke 0.25s ease;
-}
+}*/
 
 @media (hover: hover) {
   .info-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 10px 22px rgba(171, 0, 76, 0.14);
+    /*box-shadow: 0 10px 22px rgba(171, 0, 76, 0.14);*/
   }
 
   .feature-item:hover .feature-num {
@@ -64,24 +76,36 @@ button:focus-visible {
     box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
   }*/
 
-  .cta-button:hover { transform: translateY(-2px); }
+  .cta-button:hover { 
+    transform: translateY(-2px); 
+  }
 
   /*.nav-item:not(.active):hover { color: var(--color-primary); }
   .nav-item:not(.active):hover svg { stroke: var(--color-primary); transform: translateY(-3px); }*/
 
-  .back-link:hover { color: var(--color-primary); }
-  .back-link:hover svg { transform: translateX(-4px); }
+  .back-link:hover { 
+    color: var(--color-primary); 
+  }
+  .back-link:hover svg { 
+    transform: translateX(-4px); 
+  }
 
-  .prevention-banner:hover .ribbon-svg { transform: rotate(-8deg) scale(1.12); }
+  .prevention-banner:hover .ribbon-svg { transform: rotate(-8deg) scale(1.12); 
+  }
 }
 
-.sitemap-link:focus-visible { transform: translateY(-4px); }
-.nav-item:focus-visible { color: var(--color-primary); }
-.nav-item:focus-visible svg { transform: translateY(-3px); }
+/*.sitemap-link:focus-visible { transform: translateY(-4px); }*/
 
-.ribbon-svg { transition: transform 0.35s ease; }
+.nav-item:focus-visible { 
+  color: var(--color-primary); 
+}
+.nav-item:focus-visible svg { 
+  transform: translateY(-3px); 
+}
 
-@media (prefers-reduced-motion: no-preference) {
+/*.ribbon-svg { transition: transform 0.35s ease; }*/
+
+/*@media (prefers-reduced-motion: no-preference) {
   .js .reveal:not(.is-visible) { opacity: 0; }
 
   .js .reveal.is-visible {
@@ -90,17 +114,17 @@ button:focus-visible {
   }
 
   .ribbon-svg { animation: ribbonWave 3s ease-in-out infinite; }
-}
+}*/
 
-@keyframes revealUp {
+/*@keyframes revealUp {
   from { opacity: 0; transform: translateY(24px); }
   to   { opacity: 1; transform: translateY(0); }
-}
+}*/
 
-@keyframes ribbonWave {
+/*@keyframes ribbonWave {
   0%, 100% { transform: rotate(12deg); }
   50%      { transform: rotate(4deg); }
-}
+}*/
 
 /*@media (prefers-reduced-motion: reduce) {
   *,
@@ -112,7 +136,7 @@ button:focus-visible {
   }
 }*/
 
-.sitemap-list {
+/*.sitemap-list {
   list-style: none;
   padding: 0;
   margin: 1.5rem 0 0;
@@ -125,4 +149,4 @@ button:focus-visible {
   color: inherit;
 }
 .sitemap-link .info-content h2 { margin-bottom: 0.25rem; }
-.sitemap-intro { font-size: 0.95rem; }
+.sitemap-intro { font-size: 0.95rem; }*/

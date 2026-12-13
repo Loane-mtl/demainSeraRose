@@ -21,23 +21,24 @@ body {
 /* Lien d'accès rapide au contenu (visible seulement au clavier) */
 .skip-link {
   position: absolute;
-  left: -9999px;
-  top: 10px;
-  z-index: 1000;
-  padding: 10px 16px;
-  background: #fff;
-  color: var(--color-darkpink);
+  left: 1rem;
+  top: -4rem;
+  z-index: 200;
+  padding: 0.6rem 1rem;
+  background: var(--color-darkpink);
+  color: #fff;
+  border-radius: 10px;
   font-family: var(--font-title);
   font-weight: 700;
-  font-size: 0.95rem;
-  border: 2px solid var(--color-darkpink);
-  border-radius: 8px;
+  font-size: 0.9rem;
+  text-decoration: none;
 }
 
 .skip-link:focus {
-  left: 10px;
+  top: 1rem;
 }
 
+/*Page d'accueil*/
 .logo-et-nom {
   display: flex;
   align-items: center;
@@ -59,6 +60,7 @@ body {
   text-decoration: none;
 }
 
+/*Introduction*/
 .hero-title {
   font-family: var(--font-title);
   font-weight: 800;
@@ -69,7 +71,7 @@ body {
 
 .hero-title .highlight {
   color: var(--color-primary);
-  background: linear-gradient(120deg, rgba(246, 102, 174, 0.15) 0%);
+  background: rgba(246, 102, 174, 0.15);
   padding: 0 4px;
 }
 
@@ -83,19 +85,20 @@ body {
 }
 
 
-.hero-paragraph {
+/*.hero-paragraph {
   font-family: var(--font-body);
   line-height: 1.6;
-}
+}*/
 
+/*Première carte rose*/
 .first-card {
-   position: relative;
+  position: relative;
   margin-top: 45px;
   margin-bottom: 70px;
   background-color: #FCF0F5; 
   border-radius: 15px;
   padding: 1.75rem;
-animation: carteAvance 0.8s ease-out 1 forwards;
+  animation: carteAvance 0.8s ease-out 1 forwards;
 }
 
 .first-card h2 {
@@ -126,6 +129,7 @@ animation: carteAvance 0.8s ease-out 1 forwards;
   border-radius: 17px;
 }
 
+/*Trois images sur page d'accueil*/
 .galerie-images {
  display: grid;
  grid-template-columns: 1fr 1.15fr;
@@ -147,7 +151,12 @@ animation: carteAvance 0.8s ease-out 1 forwards;
   grid-row: 1 / -1;
 }
 
+/*Deuxième carte visible seulement sur grand écran*/
+.carte-droite {
+  display: none;
+}
 
+/*Section Suivre l'évolution du dépistage*/
 .titre-evolution-depistage {
   font-family: var(--font-title);
   font-size: 1.6rem;
@@ -161,9 +170,8 @@ animation: carteAvance 0.8s ease-out 1 forwards;
   display: flex;
   align-items: flex-start;
   gap: 1rem;
-  margin-top: 3rem;
+  margin-top: 3rem 0 1.25rem;
   padding-bottom: 1.25rem;
-  margin-bottom: 1.25rem;
   border-bottom: 1.5px dashed rgba(110, 110, 120, 0.45);
 }
 
@@ -187,7 +195,7 @@ animation: carteAvance 0.8s ease-out 1 forwards;
 
 
 .feature-text span {
-  font-weight: bold;
+  font-weight: 700;
 }
 
 .cta-button {
@@ -198,8 +206,7 @@ animation: carteAvance 0.8s ease-out 1 forwards;
   width: 100%;
   background-color: var(--color-darkpink);
   color: #FFFFFF;
-  text-decoration: none;
-  font-family: var(--font-body); 
+  text-decoration: none; 
   font-weight: 700;
   font-size: 1rem;
   padding: 1.1rem 1.5rem;
@@ -212,6 +219,7 @@ animation: carteAvance 0.8s ease-out 1 forwards;
   border: solid;
 }
 
+/*Menu de navigation en bas sur téléphone et tablette*/
 .bottom-nav {
   position: fixed;
   bottom: 15px;
@@ -234,7 +242,6 @@ animation: carteAvance 0.8s ease-out 1 forwards;
   align-items: center;
   text-decoration: none;
   color: #4a4949;
-  font-family: var(--font-body);
   font-size: 0.8rem;
   font-weight: 700;
   gap: 0.5rem;
@@ -252,17 +259,14 @@ animation: carteAvance 0.8s ease-out 1 forwards;
   color: var(--color-darkpink);
 }
 
-.carte-droite {
-  display: none;
-}
+
 
 /* Version desktop*/
-/*@media (min-width: 900px)*/
 @media (min-width: 1150px) {
 
   body {
     padding-top: 100px;
-   padding-bottom: 0;
+    padding-bottom: 0;
     font-size: 1.15rem;
   
   }
@@ -288,7 +292,7 @@ animation: carteAvance 0.8s ease-out 1 forwards;
 
   /* Barre de navigation */
   .bottom-nav {
-    position: fixed;
+    /*position: fixed;*/
     top: 0;
     left: 0;
     right: 0;
@@ -309,10 +313,7 @@ animation: carteAvance 0.8s ease-out 1 forwards;
     flex: initial;
     gap: 0.5rem;
     font-size: 1rem;
-    font-weight: 700;
     color: #333333;
-    padding: 0;
-  
   }
 
   .nav-item svg {
@@ -356,7 +357,7 @@ animation: carteAvance 0.8s ease-out 1 forwards;
   .first-card {
     float: left;
     clear: left;
-    position: relative;
+    /*position: relative;*/
     width: 38%;
     max-width: 440px;
     padding: 2rem 6rem 2rem 2rem;
@@ -389,20 +390,27 @@ animation: carteAvance 0.8s ease-out 1 forwards;
   .galerie-images {
     float: left;
     clear: both;
-    display: grid;
+    /*display: grid;*/
     grid-template-columns: 230px 350px;
     grid-template-rows: 215px 215px;
     gap: 1.5rem;
     margin: 2rem 0 3.5rem;
   }
 
-  .galerie-images img {
+  /*.galerie-images img {
     width: 100%;
     height: 100%;
-    
+  }*/
+
+  /* 2e image (mammographie) */
+  .galerie-images .visuel-item:nth-child(2) {
+    object-fit: contain;
+    background-color: #ffffff;
+    border: 1px solid #ececec;
+    padding: 0.4rem;
   }
 
-  .galerie-images .visuel-item:not(.visuel-droite) {
+  /*.galerie-images .visuel-item:not(.visuel-droite) {
     object-fit: contain;
   }
 
@@ -418,7 +426,7 @@ animation: carteAvance 0.8s ease-out 1 forwards;
     border-radius: 16px;
   }
 
-  /* 2e image (mammographie) */
+  /* 2e image (mammographie) 
   .galerie-images .visuel-item:nth-child(2) {
     height: 100%;
     object-fit: contain;
@@ -426,19 +434,18 @@ animation: carteAvance 0.8s ease-out 1 forwards;
     border: 1px solid #ececec;
     border-radius: 16px;
     padding: 0.4rem;
-  }
+  }*/
 
   /* Deuxième carte */
   .carte-droite {
     display: block;
     float: right;
     width: 600px;
-margin-right: 100px;
+    /*margin-right: 100px;*/
     background-color: #FCF0F5;
     border-radius: 20px;
     padding: 2rem;
-    margin-top: 2rem;
-    margin-bottom: 3.5rem;
+    margin: 2rem 100px 3.5rem 0;
     box-shadow: 5px 7px 12px -4px rgba(0,0,0,0.69);
   }
 
@@ -447,8 +454,7 @@ margin-right: 100px;
     font-size: 1.5rem;
     font-weight: 800;
     color: var(--color-darkpink);
-    margin-top: 0;
-    margin-bottom: 0.75rem;
+    margin: 0 0 0.75rem;
   }
 
   .carte-droite p {
@@ -458,13 +464,12 @@ margin-right: 100px;
   }
 
 
-  /* Section "Suivre l'évolution du dépistage en France" */
+  /*Section Suivre l'évolution du dépistage en France*/
   .titre-evolution-depistage {
     clear: both;
     font-size: 2.35rem;
     line-height: 1.2;
-    margin-top: 1.5rem;
-    margin-bottom: 1rem;
+    margin: 1.5rem 0 1rem;
   }
 
   .titre-evolution-depistage + p {
@@ -500,7 +505,7 @@ margin-right: 100px;
     font-size: 1.2rem;
   }
 
- /* À corriger*/
+ /* À corriger
 
   .footer-logo {
     font-size: 20px;
@@ -521,17 +526,28 @@ margin-right: 100px;
   .legal-link {
     font-size: 19px;
    
-  }
+  }*/
 }
 
-@media screen and (max-width: 1200px) {
+/*Deuxième carte s'adapte lorsque la fenêtre est réduite*/
+@media (min-width: 1150px) and (max-width: 1450px) {
+    .carte-droite {
+        width: 40%;
+        max-width: 480px;
+        padding: 1.5rem;
+        margin-right: 1rem;
+    }
+}
+
+
+/*@media screen and (max-width: 1200px) {
   .carte-droite {
     width: 40%;
     max-width: 480px;
     padding: 1.5rem;
     margin-right: 1rem;
   }
-}
+}*/
 
 /* Version tablette */
 @media (min-width: 600px) and (max-width: 1149px) {
@@ -545,7 +561,7 @@ margin-right: 100px;
 
   /* Logo et nom du site en haut à gauche */
   .logo-et-nom {
-    height: auto;
+    /*height: auto;*/
     margin-bottom: 24px;
     gap: 0.75rem;
   }
@@ -560,25 +576,24 @@ margin-right: 100px;
 
  /* Hero */
   .hero-title {
-    width: 100%;
+    /*width: 100%;*/
     max-width: 640px;
     font-size: 2.55rem;
-    line-height: 1.15;
     margin-bottom: 24px;
   }
 
   .hero-img {
-    display: block;
-    width: 100%;
+    /*display: block; 
+    width: 100%;*/
     max-width: 450px;
     height: auto;
     margin-bottom: 24px;
   }
 
   .hero-paragraph {
-    width: 100%;
+    /*width: 100%;
+    line-height: 1.6;*/
     max-width: 690px;
-    line-height: 1.6;
     margin-bottom: 52px;
   }
  
@@ -617,7 +632,7 @@ margin-right: 100px;
 
   /* Galerie d'images (3 images) */
   .galerie-images {
-    display: grid;
+    /*display: grid;*/
     grid-template-columns: 1fr 1.05fr;
     grid-template-rows: 145px 145px;
     gap: 16px;
@@ -648,9 +663,6 @@ margin-right: 100px;
 
   .cta-button {
     width: auto;
-    padding-top: 16px;
-    padding-right: 40px;
-    padding-bottom: 16px;
-    padding-left: 40px;
+    padding: 16px 40px;
   }
 }

@@ -4,19 +4,18 @@
     box-sizing: border-box;
 }
 
-
-
+/* Pages d'information : mentions légales, plan du site, crédits et sources */
 .page-info {
   max-width: 60rem;
-  margin-left: auto;
-  margin-right: auto;
+  margin: 0 auto;
+  /*margin-left: auto;
+  margin-right: auto;*/
 }
 
 .page-titre {
   font-family: var(--font-title);
   font-weight: 800;
   font-size: 2rem;
-  line-height: 1.2;
   color: var(--color-darkpink);
   margin: 1.25rem 0 1rem;
 }
@@ -24,19 +23,18 @@
 
 .page-info h2 {
   font-family: var(--font-title);
-  font-weight: 800;
+  font-weight: 600;
   font-size: 1.3rem;
-  line-height: 1.3;
   color: var(--color-darkpink);
   margin: 2rem 0 0.75rem;
 }
 
-.page-info h3 {
+/*.page-info h3 {
   font-family: var(--font-title);
   font-weight: 700;
   font-size: 1.05rem;
   margin: 1.25rem 0 0.5rem;
-}
+}*/
 
 .page-info p {
   margin: 0 0 0.9rem;
@@ -49,13 +47,13 @@
 .page-info a {
   color: var(--color-darkpink);
   text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 .page-info a:hover {
   color: var(--color-primary);
 }
 
+/*Plan du site*/ 
 .plan-liste {
   list-style: none;
   margin: 0;
@@ -73,22 +71,23 @@
   min-height: 44px;
 }
 
-.plan-liste p {
+/*.plan-liste p {
   margin: 0;
   font-size: 0.9em;
   color: #333333;
-}
+}*/
 
 
-.fiche dt {
+/*.fiche dt {
   font-weight: 700;
   margin-top: 0.75rem;
 }
 
 .fiche dd {
   margin: 0.15rem 0 0;
-}
+}*/
 
+/* Titre de l'œuvre, auteur, éditeur et année d'édition*/
 .tableau-defilant {
   overflow-x: auto;
   margin: 0.75rem 0 1.25rem;
@@ -126,6 +125,7 @@
   background-color: #FCF0F5;
 }
 
+/* Version tablette */
 @media (min-width: 600px) and (max-width: 1149px) {
   .page-titre {
     font-size: 2.6rem;
@@ -144,6 +144,7 @@
   }
 }
 
+/*Version desktop*/
 @media (min-width: 1150px) {
   .page-titre {
     font-size: 3rem;
@@ -163,7 +164,7 @@
     font-size: 1.2rem;
   }
 
-  .fiche {
+  /*.fiche {
     display: grid;
     grid-template-columns: 17rem 1fr;
     column-gap: 1.5rem;
@@ -177,7 +178,7 @@
   .fiche dd {
     margin: 0;
     padding: 0.4rem 0;
-  }
+  }*/
 
   .tableau-defilant table {
     min-width: 0;
@@ -185,7 +186,7 @@
   }
 }
 
-.visually-hidden {
+/*.visually-hidden {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -195,4 +196,4 @@
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
-}
+}*/

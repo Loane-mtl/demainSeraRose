@@ -5,13 +5,13 @@
 }
 
 :root {
-  --rose-fonce: #ab004c;
+  /*--rose-fonce: #ab004c;
   --rose-moyen: #d63a78;
   --rose-clair: #e8749c;
   --rose-fond: #fbeef2;
   --rose-pastille: #f0d9e0;
   --peau: #fbe3d0;
-  --peau-bord: #d9a98f;
+  --peau-bord: #d9a98f;*/
   --sein-taille: 20px; 
 }
 
@@ -29,6 +29,7 @@ body {
   color: var(--color-darkpink);
   margin-bottom: 1rem;
 }
+
 .carte-box {
   width: 100%;
   height: 360px;
@@ -42,7 +43,7 @@ body {
 .sein {
   width: var(--sein-taille);
   height: var(--sein-taille);
-  box-sizing: border-box;
+  /*box-sizing: border-box;*/
   border-radius: 50%;
   background: var(--peau);
   border: 1.5px solid var(--peau-bord);
@@ -101,7 +102,7 @@ body {
 }
 
 .selecteur-annee label {
-  font-family: 'Montserrat', sans-serif;
+  font-family: var(--font-title);
   font-weight: 700;
   font-size: 0.95rem;
 }
@@ -126,7 +127,7 @@ body {
 
 .filtres-titre {
   margin: 0 0 8px;
-  font-family: 'Montserrat', sans-serif;
+  font-family: var(--font-title);
   font-weight: 700;
   font-size: 0.95rem;
 }
@@ -152,9 +153,20 @@ body {
   opacity: 0.5;
 }
 
-.filtre-faible { --couleur: #f4c2d1; --fond: #fdf3ea; --bord: #e9a9bd; }
-.filtre-moyen  { --couleur: #e8749c; --fond: #f8d9cb; --bord: #e8749c; }
-.filtre-eleve  { --couleur: #ab004c; --fond: #f1b3aa; --bord: #ab004c; }
+.filtre-faible { 
+  --couleur: #f4c2d1; 
+  --fond: #fdf3ea; 
+  --bord: #e9a9bd; }
+
+.filtre-moyen  { 
+  --couleur: #e8749c; 
+  --fond: #f8d9cb; 
+  --bord: #e8749c; }
+
+.filtre-eleve  { 
+  --couleur: #ab004c; 
+  --fond: #f1b3aa; 
+  --bord: #ab004c; }
 
 /* Filtres actifs */
 .filtre-btn[aria-pressed="true"] {
@@ -170,7 +182,7 @@ body {
 }
 
 .legende h2 {
-font-family: 'Montserrat', sans-serif;
+font-family: var(--font-title);
   margin: 0 0 4px;
   font-size: 1.05rem;
   font-weight: 800;
@@ -196,6 +208,7 @@ font-family: 'Montserrat', sans-serif;
   text-align: center;
   font-size: 0.8rem;
 }
+
 .legende-niveau strong {
   margin-top: 8px;
   font-size: 0.95rem;
@@ -240,7 +253,6 @@ font-family: 'Montserrat', sans-serif;
 }
 
 /* Animation des points/sein sur la carte */ 
-
 .leaflet-marker-icon .sein {
   animation: apparition 0.5s ease-out backwards;
 }
@@ -256,7 +268,7 @@ font-family: 'Montserrat', sans-serif;
   }
 }
 
-/* Version desktop */
+/* Version desktop 
 @media (min-width: 1150px) {
 
   body {
@@ -290,7 +302,7 @@ p:where(:not(.site-footer p)) {
     line-height: 1.65;
   }
 
-  /* Liste déroulante */
+  /* Liste déroulante 
   .selecteur-annee {
     display: flex;
     flex-direction: column;
@@ -321,7 +333,7 @@ p:where(:not(.site-footer p)) {
     font-size: 1.1rem;
   }
 
-  /* Boutons de filtres */
+  /* Boutons de filtres 
   .filtres-titre {
     font-size: 1.1rem;
     margin-top: 0;
@@ -349,7 +361,7 @@ p:where(:not(.site-footer p)) {
   }
 
 
- /* Carte de France et DROM */
+ /* Carte de France et DROM 
  .carte-box {
     width: 70%;
     max-width: 1360px;
@@ -360,7 +372,7 @@ p:where(:not(.site-footer p)) {
     margin-left: auto;
   }
 
-  /* Légende de la carte */
+  /* Légende de la carte 
   .legende {
     padding-top: 28px;
     padding-right: 24px;
@@ -405,63 +417,29 @@ p:where(:not(.site-footer p)) {
     font-size: 1.1rem;
   }
   
-}
+}*/
 
-/*Version tablette */
-@media (min-width: 600px) and (max-width: 1149px) {
-
-  p:where(:not(.site-footer p)){
-    font-size: 1.5rem;
-  }
-
-  .selecteur-annee label {
-    font-size: 1.2rem;
-  }
-
-   /* Boutons de filtres */
-  .filtres-titre {
-    font-size: 1.2rem;
-  }
-
-   .filtre-btn {
-    padding-top: 12px;
-    padding-right: 24px;
-    padding-bottom: 12px;
-    padding-left: 24px;
-    font-size: 1rem;
-    gap: 12px;
-  }
-
-  /* Carte de France et DROM */
- .carte-box {
+/* Tablette et ordinateur : ce qui est identique */
+@media (min-width: 600px) {
+  .carte-box {
     width: 70%;
     max-width: 1360px;
     height: 680px;
-    margin-top: 0;
-    margin-right: auto;
-    margin-bottom: 32px;
-    margin-left: auto;
+    margin: 0 auto 32px;
   }
 
-  /* Légende de la carte */
+  .filtre-btn {
+    padding: 12px 24px;
+    gap: 12px;
+  }
+
   .legende {
-    padding-top: 28px;
-    padding-right: 24px;
-    padding-bottom: 28px;
-    padding-left: 24px;
-    margin-top: 24px;
-    margin-bottom: 24px;
+    padding: 28px 24px;
+    margin: 24px 0;
   }
 
   .legende h2 {
-    font-size: 1.2rem;
-    margin-top: 0;
     margin-bottom: 8px;
-  }
-
-  .legende-intro {
-    font-size: 1.5rem;
-    margin-top: 0;
   }
 
   .legende-niveaux {
@@ -484,7 +462,89 @@ p:where(:not(.site-footer p)) {
   }
 
   .legende-note {
-    margin-bottom:30px;
+    margin-bottom: 30px;
+  }
+}
+
+
+/*Version tablette */
+@media (min-width: 600px) and (max-width: 1149px) {
+
+  p:where(:not(.site-footer p)){
+    font-size: 1.5rem;
+  }
+
+  .selecteur-annee label {
+    font-size: 1.2rem;
+  }
+
+   /* Boutons de filtres */
+  .filtres-titre {
+    font-size: 1.2rem;
+  }
+
+   .filtre-btn {
+    /*padding-top: 12px;
+    padding-right: 24px;
+    padding-bottom: 12px;
+    padding-left: 24px;
+     gap: 12px;*/
+    font-size: 1rem;
+  }
+
+  /* Carte de France et DROM 
+ .carte-box {
+    width: 70%;
+    max-width: 1360px;
+    height: 680px;
+    margin-top: 0;
+    margin-right: auto;
+    margin-bottom: 32px;
+    margin-left: auto;
+  }*/
+
+  /* Légende de la carte 
+  .legende {
+    padding-top: 28px;
+    padding-right: 24px;
+    padding-bottom: 28px;
+    padding-left: 24px;
+    margin-top: 24px;
+    margin-bottom: 24px;
+  }*/
+
+  .legende h2 {
+    font-size: 1.2rem;
+    /*margin-top: 0;
+    margin-bottom: 8px;*/
+  }
+
+  .legende-intro {
+    font-size: 1.5rem;
+    /*margin-top: 0;*/
+  }
+
+  /*.legende-niveaux {
+    gap: 24px;
+    margin-bottom: 26px;
+  }
+
+  .legende-niveau {
+    font-size: 1rem;
+    gap: 4px;
+  }
+
+  .legende-niveau strong {
+    margin-top: 10px;
+    font-size: 1.15rem;
+  }
+
+  .legende .sein {
+    --sein-taille: 96px;
+  }*/
+
+  .legende-note {
+    /*margin-bottom:30px;*/
     font-size: 1.5rem;
   }
 
@@ -494,5 +554,80 @@ p:where(:not(.site-footer p)) {
   
   .mention-donnees{
     font-size: 1.2rem;
+  }
+}
+
+/* Version desktop */
+@media (min-width: 1150px) {
+  body {
+    padding-top: 100px;
+    padding-bottom: 0;
+    font-size: 1.15rem;
+  }
+
+  .hero-title2 {
+    max-width: 900px;
+    margin-top: 24px;
+    font-size: 3.2rem;
+  }
+
+  p:where(:not(.site-footer p)) {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 0 24px;
+    font-size: 1.2rem;
+    line-height: 1.65;
+  }
+
+  /* Liste déroulante */
+  .selecteur-annee {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 0 24px;
+    padding: 8px 0 16px;
+    gap: 8px;
+  }
+
+  .selecteur-annee label {
+    font-size: 1.1rem;
+  }
+
+  .selecteur-annee select {
+    max-width: 580px;
+    padding: 14px 18px;
+    font-size: 1.1rem;
+  }
+
+  /* Boutons de filtres */
+  .filtres-titre {
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+  }
+
+  .filtres {
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .filtre-btn {
+    font-size: 1.05rem;
+  }
+
+  .filtre-btn::before {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* Légende de la carte */
+  .legende h2 {
+    font-size: 1.4rem;
+  }
+
+  .legende-intro {
+    font-size: 1.1rem;
+  }
+
+  .legende-note {
+    font-size: 1.1rem;
   }
 }

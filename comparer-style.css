@@ -4,7 +4,7 @@
     box-sizing: border-box;
 }
 
-/* Barres de recherche */
+/* Barres de recherche et liste déroulante */
 .comparer-filtres {
   display: flex;
   flex-direction: column;
@@ -68,7 +68,6 @@
   color: var(--color-darkpink);
 }
 
-
 .comparaison .sein {
   width: 100%;
   max-width: 140px;
@@ -87,7 +86,32 @@
   height: 20px;
 }
 
-/* Version desktop*/
+/* Tablette et ordinateur : barres de recherche et année moins larges */
+@media (min-width: 600px) {
+  .comparer-filtres {
+    max-width: 580px;
+  }
+
+  .comparer-filtres select {
+    max-width: none;
+  }
+}
+
+/* Version tablette */
+@media (min-width: 600px) and (max-width: 1149px) {
+  .petit {
+    font-size: 1.5rem;
+  }
+}
+
+/* Version desktop */
+@media (min-width: 1150px) {
+  .comparaison .sein {
+    max-width: 200px;
+  }
+}
+
+/* Version desktop
 @media (min-width: 1150px) {
   .comparaison .sein {
     max-width: 200px;
@@ -108,7 +132,7 @@
 }
 }
 
-/*Version tablette */
+/*Version tablette 
 @media (min-width: 600px) and (max-width: 1149px) {
    .comparer-filtres {
   display: flex;
@@ -129,5 +153,5 @@
   font-size: 1.5rem;
   color: #6b6667;
 }
-}
+}*/
 
